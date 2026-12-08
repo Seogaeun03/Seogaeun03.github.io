@@ -78,3 +78,27 @@ main.pw { margin: 28px auto 120px; padding: 8px 44px 44px; background: var(--pap
 .keyhint-p.frame:hover { color: #02648C; }
 .ptop .back::after { color: #cfe3ea !important; margin-left: 6px; }
 kbd { border-radius: 6px; background: #f5e2c6 !important; border: 2px solid var(--line); box-shadow: none !important; line-height: 16px !important; }
+
+/* ── 메인과 같은 픽셀 스타일 (2026-12-09): 계단 모서리 + DEVIANT 팔레트 ── */
+:root { --paper:#F7F2E8; --line:#0B0B0A; --dim:#7D786F; --blue:#0094C8; --gold:#F7C34C; --sketch:#ECE8DE;
+  --o3: 0 -3px 0 0 var(--line), 0 3px 0 0 var(--line), -3px 0 0 0 var(--line), 3px 0 0 0 var(--line);
+  --pop3: var(--o3), 6px 9px 0 0 var(--line), 9px 6px 0 0 var(--line);
+  --pop2: var(--o3), 3px 6px 0 0 var(--line), 6px 3px 0 0 var(--line);
+  --n2: polygon(0 4px,2px 4px,2px 2px,4px 2px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px));
+  --dot: polygon(30% 0,70% 0,70% 15%,85% 15%,85% 30%,100% 30%,100% 70%,85% 70%,85% 85%,70% 85%,70% 100%,30% 100%,30% 85%,15% 85%,15% 70%,0 70%,0 30%,15% 30%,15% 15%,30% 15%); }
+html, body { background-color: var(--sketch); }
+body { background-image: linear-gradient(rgba(11,11,10,.09) 2px, transparent 2px), linear-gradient(90deg, rgba(11,11,10,.09) 2px, transparent 2px),
+  repeating-linear-gradient(135deg, rgba(11,11,10,.035) 0 2px, transparent 2px 12px); background-size: 48px 48px, 48px 48px, auto; }
+/* 큰 면: 계단 외곽선 + 계단 그림자 */
+.ptop .pw, main.pw, .cover, .shelf, .vis .im { border: 0 !important; border-radius: 0 !important; }
+.ptop .pw, main.pw { box-shadow: var(--pop3); }
+.cover, .shelf, .vis .im { box-shadow: var(--pop2); }
+/* 알약 → 2px 계단 */
+.ptop a, .phero .kind, .phero .meta b, .txt .no, .next a, .keyhint-p.frame, .keybox.frame, kbd { border-radius: 0 !important; clip-path: var(--n2); }
+.next a, .ptop .back, .ptop .tabs a[aria-current="page"] { box-shadow: none; }
+.next a:hover, .next a:focus-visible, .ptop .back:hover, .ptop .back:focus-visible { box-shadow: none; transform: translate(-2px, -2px); }
+.ptop .back { background: var(--blue); }
+.phero .meta b { background: var(--gold); }
+.txt p strong { background: linear-gradient(transparent 60%, rgba(247,195,76,.55) 60%); }
+/* 동그라미 → 픽셀 원 */
+.ptop .tabs a[aria-current="page"]::before, .about h2::before { border-radius: 0; clip-path: var(--dot); }
