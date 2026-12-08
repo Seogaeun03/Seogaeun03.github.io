@@ -1,0 +1,40 @@
+/* 메인 바탕화면: 픽셀 계단 모서리 + DEVIANT 팔레트 + 잉크 등장 (2026-12-09) */
+:root { --paper:#F7F2E8; --line:#0B0B0A; --dim:#7D786F; --blue:#0094C8; --gold:#F7C34C; --rust:#D9663F; --sketch:#ECE8DE;
+  --o3: 0 -3px 0 0 var(--line), 0 3px 0 0 var(--line), -3px 0 0 0 var(--line), 3px 0 0 0 var(--line);
+  --pop3: var(--o3), 6px 9px 0 0 var(--line), 9px 6px 0 0 var(--line);
+  --n2: polygon(0 4px,2px 4px,2px 2px,4px 2px,4px 0,calc(100% - 4px) 0,calc(100% - 4px) 2px,calc(100% - 2px) 2px,calc(100% - 2px) 4px,100% 4px,100% calc(100% - 4px),calc(100% - 2px) calc(100% - 4px),calc(100% - 2px) calc(100% - 2px),calc(100% - 4px) calc(100% - 2px),calc(100% - 4px) 100%,4px 100%,4px calc(100% - 2px),2px calc(100% - 2px),2px calc(100% - 4px),0 calc(100% - 4px));
+  --dot: polygon(30% 0,70% 0,70% 15%,85% 15%,85% 30%,100% 30%,100% 70%,85% 70%,85% 85%,70% 85%,70% 100%,30% 100%,30% 85%,15% 85%,15% 70%,0 70%,0 30%,15% 30%,15% 15%,30% 15%); }
+body, .wall { background-color: var(--sketch); }
+/* 연필 모눈 + 아주 옅은 빗금 */
+.wall { background-image:
+  linear-gradient(rgba(11,11,10,.09) 2px, transparent 2px), linear-gradient(90deg, rgba(11,11,10,.09) 2px, transparent 2px),
+  repeating-linear-gradient(135deg, rgba(11,11,10,.035) 0 2px, transparent 2px 12px); background-size: 48px 48px, 48px 48px, auto; }
+.wall .deco path[fill="#1B1616"] { fill: var(--line); }
+.wall .deco path[fill="#FDEEDA"] { fill: #fff; }
+.wall .deco path[fill="#02648C"] { fill: var(--blue); }
+.wall .deco path[fill="#F07A2A"] { fill: var(--rust); }
+.brand { color: #fff; }
+.brand b { text-shadow: 3px 0 0 var(--line), -3px 0 0 var(--line), 0 3px 0 var(--line), 0 -3px 0 var(--line), 3px 3px 0 var(--line), -3px -3px 0 var(--line), 3px -3px 0 var(--line), -3px 3px 0 var(--line), 0 4px 0 var(--line),
+  6px 6px 0 var(--blue), 6px 9px 0 var(--blue), 9px 6px 0 var(--blue), 9px 9px 0 var(--line), 9px 12px 0 var(--line), 12px 9px 0 var(--line); }
+/* 큰 창: 계단 모서리 외곽선 + 계단 그림자 */
+.wnd, .task, .menu { border: 0 !important; border-radius: 0 !important; box-shadow: var(--pop3) !important; }
+.wnd .tb { border-bottom: 3px solid var(--line); }
+/* 알약 → 2px 계단 */
+.brand span, .ic .lb, .wnd .st span, .proj dd b, .open, .task .start, .task .app, .task #clock, .menu a, .menu button, .menu kbd, .doc .meta b, .doc .nav button, .readme .go button, .proj .media, .gallery button, .gallery .th, .aivo-ic {
+  border-radius: 0 !important; clip-path: var(--n2); }
+.open, .readme .go button, .doc .nav button { box-shadow: none; }
+.open:hover, .readme .go button:hover, .doc .nav button:hover { box-shadow: none; transform: translate(-2px,-2px); }
+/* 동그라미 → 픽셀 원 */
+.wnd .tb .flag, .wnd .tb button, .task .app i, .open span:last-child { border-radius: 0 !important; clip-path: var(--dot); }
+.wnd .tb .stripes { background: linear-gradient(90deg, var(--paper) 2px, transparent 2px) 0 50% / 6px 2px repeat-x, linear-gradient(90deg, var(--paper) 2px, transparent 2px) 3px 100% / 6px 2px repeat-x; }
+.menu a:hover, .menu button:hover, .menu a:focus-visible, .menu button:focus-visible { background: var(--gold); }
+.proj dd b, .doc .meta b { background: var(--gold); }
+/* 잉크 등장: 처음엔 스케치(흑백)였다가 잉크가 번지며 색이 찬다 */
+@keyframes inkIn { from { filter: grayscale(1) contrast(1.1); } to { filter: none; } }
+@keyframes inkBlot { from { clip-path: circle(0 at 22% 78%); } to { clip-path: circle(150% at 22% 78%); } }
+.wall { animation: inkIn 1.4s steps(7) both; }
+.wall::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 22% 78%, rgba(0,148,200,.18), transparent 60%); animation: inkBlot 1.4s steps(7) both; }
+.task .start, .menu .hd, .ptop .back { background: var(--blue); }
+.task .start[aria-expanded="true"] { background: var(--line); }
+@keyframes inkFade { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+.wall::after { animation: inkBlot 1.4s steps(7) both, inkFade 2.6s linear both; }

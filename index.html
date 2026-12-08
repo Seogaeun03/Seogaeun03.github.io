@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>서가은 | 게임 UI, 테크니컬 아트</title>
 <meta name="description" content="게임 UI 아티스트 서가은의 포트폴리오. DEVIANT, 한짝, AIVO를 도트 바탕화면에서 열어 보세요.">
-<meta name="theme-color" content="#EBA516">
+<meta name="theme-color" content="#ECE8DE">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="서가은 포트폴리오">
 <meta property="og:locale" content="ko_KR">
@@ -64,7 +64,7 @@ body { background: #EBA516; -webkit-user-select: none; user-select: none; }
 .wnd { position: fixed; background: var(--paper); border: var(--edge); border-radius: var(--r); box-shadow: var(--pop); display: flex; flex-direction: column; min-width: 240px; overflow: hidden; }
 .wnd[hidden] { display: none; }
 .wnd.max { left: 10px !important; top: 10px !important; width: calc(100vw - 26px) !important; height: calc(100vh - var(--task) - 16px) !important; }
-.wnd .tb { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px; background: var(--acc, #02648C); color: var(--paper); font-size: 13px; border-bottom: var(--edge); cursor: grab; flex: none; touch-action: none; }
+.wnd .tb { display: flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px; background: var(--acc, #0094C8); color: var(--paper); font-size: 13px; border-bottom: var(--edge); cursor: grab; flex: none; touch-action: none; }
 .wnd .tb .flag { width: 26px; height: 26px; flex: none; display: grid; place-items: center; background: var(--line); border-radius: 50%; }
 .wnd .tb .flag svg { width: 14px; height: 14px; display: block; }
 .wnd .tb button svg { width: 12px; height: 12px; display: block; }
@@ -212,6 +212,7 @@ body { background: #EBA516; -webkit-user-select: none; user-select: none; }
 }
 @media (prefers-reduced-motion: reduce) { .wall .deco { animation: none !important; } }
 </style>
+<link rel="stylesheet" href="pixel.css">
 </head>
 <body class="g">
 <div class="wall" aria-hidden="true"><svg class="deco fl wide" style="right:9%;top:7%" width="120" viewBox="0 0 16 9" shape-rendering="crispEdges"><path fill="#1B1616" d="M5 1h4v1h1v1h2v1h1v1h1v1h1v3H1V8H0V5h1V4h2V2h2z"/><path fill="#FDEEDA" d="M5 2h4v1h1v1h2v1h1v1h1v2H1V5h2V3h2z"/></svg><svg class="deco fl wide" style="left:44%;top:34%;animation-delay:-3s" width="84" viewBox="0 0 16 9" shape-rendering="crispEdges"><path fill="#1B1616" d="M5 1h4v1h1v1h2v1h1v1h1v1h1v3H1V8H0V5h1V4h2V2h2z"/><path fill="#FDEEDA" d="M5 2h4v1h1v1h2v1h1v1h1v2H1V5h2V3h2z"/></svg><svg class="deco tw wide" style="right:30%;top:12%" width="36" height="36" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="#1B1616" d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/><path fill="#FDEEDA" d="M3 2h1v1h1v1H4v1H3V4H2V3h1z"/></svg><svg class="deco tw wide" style="right:5%;top:42%" width="28" height="28" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="#1B1616" d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/><path fill="#FDEEDA" d="M3 2h1v1h1v1H4v1H3V4H2V3h1z"/></svg><svg class="deco tw wide" style="left:38%;bottom:30%" width="24" height="24" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="#1B1616" d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/><path fill="#02648C" d="M3 2h1v1h1v1H4v1H3V4H2V3h1z"/></svg><svg class="deco tw" style="right:42%;bottom:20%" width="20" height="20" viewBox="0 0 7 7" shape-rendering="crispEdges"><path fill="#1B1616" d="M3 0h1v2h1v1h2v1H5v1H4v2H3V5H2V4H0V3h2V2h1z"/><path fill="#FDEEDA" d="M3 2h1v1h1v1H4v1H3V4H2V3h1z"/></svg><svg class="deco tw wide" style="right:20%;top:58%" width="40" viewBox="0 0 9 8" shape-rendering="crispEdges"><path fill="#1B1616" d="M1 0h3v1h1V0h3v1h1v3H8v1H7v1H6v1H5v1H4V7H3V6H2V5H1V4H0V1h1z"/><path fill="#F07A2A" d="M1 1h2v1h1v1h1V2h1V1h2v3H7v1H6v1H5v1H4V6H3V5H2V4H1z"/></svg></div>
@@ -250,10 +251,10 @@ body { background: #EBA516; -webkit-user-select: none; user-select: none; }
 const $ = s => document.querySelector(s);
 const $id = id => document.getElementById(id);
 const PROJ = {
-  dv: { title: 'DEVIANT.exe', acc: '#02648C', name: 'DEVIANT', kind: 'Unity 2D 액션 로그라이트', media: '<video class="px" src="img/highlight.mp4" poster="img/highlight-poster.png" autoplay muted loop playsinline></video>',
+  dv: { title: 'DEVIANT.exe', acc: '#0094C8', name: 'DEVIANT', kind: 'Unity 2D 액션 로그라이트', media: '<video class="px" src="img/highlight.mp4" poster="img/highlight-poster.png" autoplay muted loop playsinline></video>',
     rows: [['기간', '2026.10 ~ 진행 중'], ['역할', '팀장, 아트 / 6인']], p: '잉크로 그린 세계를 무기를 바꿔 들며 돌파하는 액션 게임. 전투 HUD와 아이콘, 픽셀 규격을 세웠어요.',
     st: ['HUD 도트 통일', '아이콘 54개', '조작 14 → 7회'], href: 'p-deviant.html' },
-  hj: { title: '한짝.exe', acc: '#d9621c', name: '한짝', kind: '웹 방치형 게임', media: '<video src="img/battle-sushi.webm" poster="img/battle-sushi-poster.jpg" autoplay muted loop playsinline></video>',
+  hj: { title: '한짝.exe', acc: '#D9663F', name: '한짝', kind: '웹 방치형 게임', media: '<video src="img/battle-sushi.webm" poster="img/battle-sushi-poster.jpg" autoplay muted loop playsinline></video>',
     rows: [['기간', '2026.08 ~ 09'], ['역할', '팀장, 디자인 총괄 / 6인'], ['수상', '<b>우수상</b>']], p: '바탕화면에 띄워 두면 젓가락이 알아서 싸우는 게임. 생성 AI 옷을 그대로 입히는 제작 흐름을 만들었어요.',
     st: ['치장 28세트 190종', '옷 흔들림 96.9 → 6.9%', '몬스터 90종'], href: 'p-hanjjak.html' },
   av: { title: 'AIVO.app', acc: '#5c64c8', name: 'AIVO', kind: '웹 서비스', media: '<img src="img/aivo-interview-report.jpg" alt="AIVO 면접 리포트" style="object-position:top left">',
@@ -310,7 +311,7 @@ const DEF = {
       <span><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></span><span>DEVIANT, 한짝, AIVO</span><span><kbd>4</kbd></span><span>작업 과정</span>
       <span><kbd>F</kbd></span><span>맨 앞 창의 프로젝트 페이지로</span><span><kbd>ESC</kbd></span><span>맨 앞 창 닫기</span>
       <span><kbd>TAB</kbd></span><span>창 바꾸기</span><span><kbd>M</kbd></span><span>시작 메뉴</span></div>` },
-  widget: { title: '한짝 한켠 전투창', acc: '#d9621c', w: 346, x: -1, y: -1, cls: 'hj', body: pipBody },
+  widget: { title: '한짝 한켠 전투창', acc: '#D9663F', w: 346, x: -1, y: -1, cls: 'hj', body: pipBody },
 };
 const SVG = (d, c = '#fff') => `<svg viewBox="0 0 8 8" shape-rendering="crispEdges"><path fill="${c}" fill-rule="evenodd" d="${d}"/></svg>`;
 const GLYPH = {
