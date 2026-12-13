@@ -1,0 +1,1369 @@
+<!doctype html>
+<html lang="ko" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>서가은 포트폴리오</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Black+Han+Sans&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: "Galmuri11"; src: url("font/Galmuri11.woff") format("woff"); font-display: swap; }
+
+:root {
+  --bg: #eef0f3;
+  --paper: #ffffff;
+  --ink: #16181d;
+  --ink-soft: #5b6070;
+  --line: #e2e5eb;
+  --muted: #c9ced8;
+  --accent: #1897a6;
+  --accent-soft: #e3f4f6;
+  --good: #1f9d55;
+  --bad: #d9452f;
+  --screen: #16181d;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1115; --paper: #181b21; --ink: #eef0f4; --ink-soft: #a6adbb;
+    --line: #2b303a; --muted: #3a404c; --accent: #3cc3d2; --accent-soft: #15333a;
+    --good: #4cc27d; --bad: #ff7a63; --screen: #08090b;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1115; --paper: #181b21; --ink: #eef0f4; --ink-soft: #a6adbb;
+  --line: #2b303a; --muted: #3a404c; --accent: #3cc3d2; --accent-soft: #15333a;
+  --good: #4cc27d; --bad: #ff7a63; --screen: #08090b;
+}
+.t-hj { --accent: #f07a2a; --accent-soft: #fff0e5; }
+.t-aivo { --accent: #5865f2; --accent-soft: #eceefe; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .t-hj { --accent: #ff964f; --accent-soft: #3a2414; }
+  :root:not([data-theme="light"]) .t-aivo { --accent: #8c96ff; --accent-soft: #23264a; }
+}
+:root[data-theme="dark"] .t-hj { --accent: #ff964f; --accent-soft: #3a2414; }
+:root[data-theme="dark"] .t-aivo { --accent: #8c96ff; --accent-soft: #23264a; }
+
+* { box-sizing: border-box; margin: 0; }
+html { scroll-snap-type: y mandatory; scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--ink);
+  font-family: "Noto Sans KR", "Malgun Gothic", "Apple SD Gothic Neo", sans-serif;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+img, video { display: block; max-width: 100%; }
+.px { image-rendering: pixelated; }
+
+/* 장표 틀 */
+.deck { display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 28px 16px 120px; }
+.slide {
+  scroll-snap-align: center;
+  width: min(100%, calc((100vh - 56px) * 16 / 9), 1600px);
+  aspect-ratio: 16 / 9;
+  background: var(--paper);
+  border-radius: 6px;
+  box-shadow: 0 1px 0 var(--line), 0 18px 40px -26px rgba(20, 24, 32, .4);
+  position: relative; overflow: hidden;
+  container-type: inline-size;
+  padding: 3.8cqw 4.6cqw;
+  display: flex; flex-direction: column;
+}
+.kicker {
+  font-family: "Galmuri11", monospace; font-size: 1cqw; letter-spacing: .06em;
+  color: var(--accent); display: flex; align-items: center; gap: .8cqw; margin-bottom: 1cqw;
+}
+.kicker { color: var(--ink-soft); }
+.kicker b { color: var(--accent); font-weight: 700; display: inline-flex; align-items: center; gap: .6cqw; }
+.kicker b::before { content: ""; width: 1.8cqw; height: 2px; background: var(--accent); }
+.kicker b::after { content: "/"; color: #c9ccd4; font-weight: 400; margin-left: .2cqw; }
+.closing .kicker b::after { content: none; }
+h1, h2 { word-break: keep-all; font-weight: 900; letter-spacing: -.02em; line-height: 1.22; }
+h2 { font-size: 2.55cqw; margin-bottom: 1.3cqw; }
+h2 em { font-style: normal; color: var(--accent); }
+p, li { font-size: 1.2cqw; line-height: 1.65; color: var(--ink-soft); word-break: keep-all; }
+strong { color: var(--ink); font-weight: 700; }
+.page-no { position: absolute; right: 2cqw; bottom: 1.4cqw; font-family: "Galmuri11", monospace; font-size: .9cqw; color: var(--ink-soft); opacity: .6; }
+
+.row { display: flex; gap: 2.4cqw; min-height: 0; flex: 1; }
+.col { display: flex; flex-direction: column; min-width: 0; }
+
+/* 화면 틀 */
+.screen { background: var(--screen); padding: .4cqw; border-radius: .8cqw; position: relative; }
+.screen > img, .screen > video { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: .45cqw; background: #000; }
+.screen.free > img, .screen.free > video { aspect-ratio: auto; object-fit: contain; background: transparent; }
+.screen .tag {
+  position: absolute; left: 1.1cqw; top: 1cqw; z-index: 2;
+  font-family: "Galmuri11", monospace; font-size: .85cqw; color: #fff;
+  background: rgba(16, 18, 22, .78); padding: .25cqw .6cqw; border-radius: 3px;
+}
+.shot { display: flex; flex-direction: column; min-width: 0; }
+.cap { font-size: .95cqw; color: var(--ink-soft); margin-top: .5cqw; line-height: 1.5; }
+.cap b { color: var(--ink); }
+.g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2cqw; }
+.g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2cqw; }
+
+/* 사례 칸: 문제 → 원인 → 판단 → 결과 */
+.steps { display: grid; gap: .75cqw; }
+.st { display: grid; grid-template-columns: 5.4cqw 1fr; gap: .9cqw; align-items: start; }
+.st > span {
+  font-family: "Galmuri11", monospace; font-size: .9cqw; text-align: center;
+  padding: .3cqw 0; border-radius: 2px; background: var(--ink); color: var(--paper);
+}
+.st.k > span { background: var(--accent); color: #fff; }
+.st p { font-size: 1.1cqw; line-height: 1.55; }
+
+/* 전후 막대 */
+.ba { display: grid; gap: 1cqw; }
+.ba-row .lab { font-size: 1.02cqw; font-weight: 700; color: var(--ink); margin-bottom: .3cqw; }
+.ba-row .lab small { font-weight: 400; color: var(--ink-soft); font-size: .88cqw; margin-left: .4cqw; }
+.bar { display: flex; align-items: center; gap: .6cqw; height: 1.55cqw; margin-top: .25cqw; }
+.bar i { display: block; height: 100%; border-radius: 2px; min-width: .35cqw; }
+.bar.b i { background: var(--muted); }
+.bar.a i { background: var(--accent); }
+.bar span { font-size: .95cqw; white-space: nowrap; color: var(--ink-soft); }
+.bar.a span { color: var(--ink); font-weight: 700; }
+
+/* 역할 구분 */
+.who { display: flex; gap: .6cqw; flex-wrap: wrap; margin-top: auto; padding-top: 1cqw; }
+.who span { font-size: .88cqw; padding: .3cqw .8cqw; border-radius: 99px; border: 1.5px solid var(--line); color: var(--ink-soft); }
+.who span b { color: var(--ink); margin-right: .35cqw; }
+.who span.me { border-color: var(--accent); background: var(--accent-soft); }
+.mr { font-family: "Galmuri11", monospace; font-size: .85cqw; color: var(--ink-soft); }
+
+.big { font-size: 3.6cqw; font-weight: 900; color: var(--accent); line-height: 1; letter-spacing: -.02em; }
+.quote { border-left: .35cqw solid var(--accent); padding: .3cqw 0 .3cqw 1cqw; font-size: 1.1cqw; color: var(--ink); margin: .2cqw 0 .8cqw; }
+.note { background: var(--accent-soft); border-radius: 4px; padding: 1.1cqw 1.4cqw; }
+.note b { font-size: 1.12cqw; }
+.note p { font-size: 1.05cqw; margin-top: .25cqw; }
+
+/* 표지 */
+.cover { padding: 0; flex-direction: row; }
+.cover .left { width: 46%; padding: 5cqw 3.5cqw 4cqw 5cqw; display: flex; flex-direction: column; justify-content: center; }
+.cover .meta { font-family: "Galmuri11", monospace; font-size: 1cqw; color: var(--ink-soft); line-height: 2; }
+.cover h1 { font-size: 3.7cqw; margin: 1.6cqw 0 1.4cqw; }
+.cover h1 em { font-style: normal; color: var(--accent); }
+.cover .name { font-size: 1.6cqw; color: var(--ink); font-weight: 700; }
+.cover .name small { display: block; font-weight: 400; font-size: 1.15cqw; color: var(--ink-soft); margin-top: .3cqw; }
+.cover .hello { display: flex; align-items: center; gap: 1.4cqw; margin-bottom: 2.4cqw; }
+.cover .hello img { width: 7.5cqw; height: 7.5cqw; object-fit: cover; object-position: center 30%; border-radius: 50%; box-shadow: 0 0 0 3px var(--paper), 0 0 0 5px var(--line); flex: none; }
+.cover .hello .ph-play { width: 7.5cqw; height: 7.5cqw; border-radius: 50%; border: 2px dashed var(--muted); display: grid; place-items: center; text-align: center; font-size: .85cqw; color: var(--ink-soft); flex: none; line-height: 1.3; }
+.cover .hello p { font-size: 1.55cqw; line-height: 1.5; color: var(--ink); font-weight: 500; }
+.cover .hello p b { color: var(--accent); font-weight: 700; }
+.awards { display: flex; gap: .7cqw; margin-top: 2cqw; flex-wrap: wrap; }
+.award { font-size: .95cqw; padding: .45cqw .9cqw; border-radius: 3px; background: var(--ink); color: var(--paper); }
+.award b { color: #ffcf4a; font-weight: 700; margin-right: .3cqw; }
+.cover .right { flex: 1; position: relative; background: var(--bg); }
+.cover .right .screen { position: absolute; }
+.cover .right .c1 { width: 42cqw; right: 3cqw; top: 5.5cqw; transform: rotate(1.5deg); z-index: 2; }
+.cover .right .c2 { width: 28cqw; left: 2cqw; top: 32.5cqw; transform: rotate(-2.5deg); z-index: 3; }
+.cover .right .c3 { width: 22.5cqw; right: 2.5cqw; top: 36.5cqw; transform: rotate(2deg); z-index: 1; }
+
+
+/* 프로필 */
+.slide.pfs { padding: 0; flex-direction: row; }
+.pfs .side { width: 24%; background: var(--bg); display: flex; flex-direction: column; justify-content: center; align-items: center; padding: 3cqw 2.6cqw; text-align: center; }
+.pfs .side .photo { width: 14.5cqw; aspect-ratio: 3 / 4; border-radius: 8px; overflow: hidden; box-shadow: 0 1.2cqw 2.4cqw -1.6cqw rgba(20,24,32,.45); }
+.pfs .side .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 25%; }
+.pfs .side .nm { font-size: 2.3cqw; font-weight: 900; color: var(--ink); margin-top: 1.6cqw; line-height: 1.1; }
+.pfs .side .en { font-family: "Galmuri11", monospace; font-size: .95cqw; color: var(--ink-soft); letter-spacing: .08em; margin-top: .4cqw; }
+.pfs .side .ct { font-size: 1cqw; color: var(--ink-soft); line-height: 1.7; margin-top: 1.3cqw; padding-top: 1.1cqw; border-top: 2px solid var(--line); width: 14.5cqw; }
+.pfs .main { flex: 1; padding: 3.8cqw 4cqw 3.4cqw 3.4cqw; display: flex; flex-direction: column; min-width: 0; }
+.pfs .main h2 { margin-bottom: 0; }
+.pfs .secs { flex: 1; display: flex; flex-direction: column; justify-content: space-around; min-height: 0; }
+.pfs .main h2 + .secs { margin-top: .8cqw; }
+.pfs h3 { font-family: "Galmuri11", monospace; font-size: 1.05cqw; color: var(--accent); letter-spacing: .05em; font-weight: 400; margin-bottom: .7cqw; }
+.hist { display: grid; grid-template-columns: repeat(4, 1fr); gap: .8cqw; }
+.hist > div { border-top: 3px solid var(--line); padding-top: .6cqw; }
+.hist > div.aw { border-color: #ffcf4a; }
+.hist span { display: block; font-family: "Galmuri11", monospace; font-size: .9cqw; color: var(--ink-soft); }
+.hist b { display: block; font-size: 1.3cqw; margin: .15cqw 0; line-height: 1.35; }
+.hist p { font-size: 1cqw; color: var(--ink-soft); }
+.main6 { display: grid; grid-template-columns: repeat(6, 1fr); gap: .7cqw; }
+.main6 > div { border: 2px solid var(--line); border-radius: 6px; padding: 1.1cqw 1cqw; display: flex; flex-direction: column; gap: .5cqw; }
+.main6 .th { height: 6.2cqw; margin: -1.1cqw -1cqw .2cqw; background: #1d2027; position: relative; overflow: hidden; border-radius: 4px 4px 0 0; }
+.main6 .th img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.main6 .th img.px { image-rendering: pixelated; }
+.main6 .row1 { display: flex; align-items: center; gap: .6cqw; }
+.main6 .row1 .ic { width: 2cqw; height: 2cqw; flex: none; }
+.main6 .row1 .ic svg, .main6 .row1 .ic img { width: 1.25cqw; height: 1.25cqw; }
+.main6 .ic { width: 2.6cqw; height: 2.6cqw; border-radius: 6px; display: grid; place-items: center; color: #fff; }
+.main6 .ic svg, .main6 .ic img { width: 1.6cqw; height: 1.6cqw; }
+.main6 b { white-space: nowrap; font-size: 1.1cqw; line-height: 1.25; }
+.main6 p { font-size: .95cqw; line-height: 1.4; color: var(--ink-soft); }
+.stack { display: grid; grid-template-columns: auto 1fr; gap: .7cqw 1.4cqw; align-items: center; }
+.stack dt { font-size: 1cqw; font-weight: 700; color: var(--ink-soft); }
+.stack dd { display: flex; flex-wrap: wrap; gap: .6cqw; margin: 0; }
+.stack dd span { display: inline-flex; align-items: center; gap: .5cqw; font-size: 1.08cqw; border: 1.5px solid var(--line); border-radius: 99px; padding: .3cqw .8cqw .3cqw .45cqw; }
+.stack dd img, .stack dd svg { width: 1.45cqw; height: 1.45cqw; }
+/* DEVIANT 개요 */
+.dvov { justify-content: center; }
+.dvov .shots3 { gap: 1cqw; }
+.dvov .ov { display: grid; grid-template-columns: 1fr 1.1fr; gap: 3cqw; margin-top: 2.6cqw; flex: none; min-height: 0; align-content: center; align-items: center; }
+.dvov .logo { width: 20cqw; }
+.dvov h2 { font-size: 2.1cqw; margin: .8cqw 0 0; }
+.dvov .facts { margin-top: 1cqw; }
+.dvov .ov-r { display: grid; gap: 1.3cqw; }
+.dvov .ov-r > div { border-top: 2px solid var(--line); padding-top: .8cqw; }
+.dvov .ov-r b { font-size: 1.45cqw; color: var(--ink); }
+.dvov .ov-r p { font-size: 1.15cqw; margin-top: .1cqw; }
+.dvov .icons { display: flex; gap: .7cqw; margin-top: .4cqw; }
+.dvov .icons img { height: 2.6cqw; width: auto; }
+/* DEVIANT 구성도 */
+.dvmap .lg { display: flex; align-items: center; gap: .8cqw; font-size: 1.05cqw; margin-bottom: 1.4cqw; color: var(--ink-soft); }
+.dvmap .lg span { padding: .2cqw .7cqw; border-radius: 4px; font-size: .95cqw; font-weight: 700; }
+.dvmap .lg .me, .cb.me { background: var(--accent); color: #fff; }
+.dvmap .lg .bo, .cb.bo { background: var(--accent-soft); color: var(--accent); }
+.dvmap .lg .tm, .cb.tm { background: var(--paper); color: var(--ink-soft); border: 2px dashed var(--muted); }
+.cmap { display: grid; grid-template-columns: repeat(5, 1fr); gap: .9cqw; flex: 1; min-height: 0; }
+.cc { background: var(--bg); border-radius: 8px; padding: 1.1cqw; overflow: hidden; display: flex; flex-direction: column; gap: .8cqw; }
+.cc h3 { font-size: 1.35cqw; color: var(--ink); margin-bottom: .3cqw; }
+.cb { border-radius: 6px; padding: 1.25cqw .9cqw; display: flex; justify-content: space-between; align-items: center; gap: .5cqw; font-size: 1.05cqw; font-weight: 700; line-height: 1.35; }
+.cb i { font-style: normal; font-size: .8cqw; font-weight: 400; opacity: .9; white-space: nowrap; }
+.cimg { margin: 0 -1.1cqw .5cqw; aspect-ratio: 4 / 3; height: auto; border-radius: 0; border-radius: 6px; overflow: hidden; background: #1d2027; }
+.cimg img { width: 100%; height: 100%; object-fit: cover; }
+.cimg img.px { image-rendering: pixelated; }
+.cmap.c4 { grid-template-columns: repeat(4, 1fr); }
+.cimg.cnum { background: #fff; display: grid; align-content: center; gap: .7cqw; padding: 0 1.4cqw; border: 2px solid var(--line); }
+.cnum div { display: flex; align-items: baseline; gap: .6cqw; } .cnum b { font-size: 1.9cqw; color: var(--ink); } .cnum span { font-size: .95cqw; color: var(--ink-soft); }
+/* 소개 */
+.rules { display: grid; gap: 1cqw; }
+.rule { display: grid; grid-template-columns: 2.6cqw 1fr; gap: 1.1cqw; border: 2px solid var(--line); border-radius: 4px; padding: 1.1cqw 1.3cqw; }
+.rule i { font-style: normal; height: 2.6cqw; display: grid; place-items: center; background: var(--accent); color: #fff; font-family: "Galmuri11", monospace; font-size: 1cqw; border-radius: 2px; }
+.rule b { display: block; font-size: 1.3cqw; color: var(--ink); }
+.rule p { font-size: 1.05cqw; line-height: 1.5; margin-top: .2cqw; }
+.timeline { border-left: 3px solid var(--line); padding-left: 2cqw; display: grid; gap: 1.8cqw; margin-top: .4cqw; }
+.tl { position: relative; }
+.tl::before { content: ""; position: absolute; left: -2.75cqw; top: .35cqw; width: 1.2cqw; height: 1.2cqw; background: var(--paper); border: 3px solid var(--line); border-radius: 50%; }
+.tl.on::before { border-color: var(--accent); background: var(--accent); }
+.tl .when { font-family: "Galmuri11", monospace; font-size: .9cqw; color: var(--accent); }
+.tl b { display: block; font-size: 1.5cqw; margin: .15cqw 0; }
+.tl p { font-size: 1.02cqw; line-height: 1.5; }
+
+/* 기술 표 */
+.matrix { width: 100%; border-collapse: collapse; }
+.matrix th, .matrix td { border-bottom: 1.5px solid var(--line); padding: .75cqw .6cqw; text-align: left; vertical-align: middle; }
+.matrix th { font-size: .95cqw; color: var(--ink-soft); font-weight: 500; }
+.matrix th.p, .matrix td.p { text-align: center; width: 7.5cqw; }
+.matrix td { font-size: 1.05cqw; color: var(--ink-soft); line-height: 1.45; }
+.matrix td.k { font-weight: 700; color: var(--ink); font-size: 1.15cqw; width: 15cqw; }
+.dot { display: inline-block; width: 1.25cqw; height: 1.25cqw; border-radius: 50%; background: var(--accent); }
+.dot.o { background: transparent; border: 2px solid var(--muted); }
+.legend { display: flex; gap: 1.6cqw; font-size: .9cqw; color: var(--ink-soft); margin-top: .9cqw; align-items: center; }
+.legend .dot { width: .9cqw; height: .9cqw; vertical-align: -.1cqw; margin-right: .3cqw; }
+
+/* 프로젝트 목록 */
+.pcards { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 1.8cqw; align-items: start; flex: 1; margin-top: .6cqw; }
+.pcard { color: inherit; text-decoration: none; display: flex; flex-direction: column; gap: .5cqw; }
+.pcard .pn { font-size: 2.2cqw; font-weight: 900; color: var(--accent); line-height: 1; margin-top: .8cqw; }
+.pcard b { font-size: 1.55cqw; }
+.pcard p { font-size: 1.02cqw; line-height: 1.55; }
+.pcard .award { align-self: flex-start; font-size: .85cqw; }
+
+/* 프로젝트 표지 */
+.pcover { flex-direction: row; gap: 3cqw; align-items: center; }
+.pcover .left { width: 35%; display: flex; flex-direction: column; }
+.pcover .right { flex: 1; display: flex; flex-direction: column; gap: 1.4cqw; }
+.pcover .logo { width: 22cqw; margin-bottom: 1.4cqw; }
+.facts { display: grid; grid-template-columns: auto 1fr; gap: .55cqw 1.3cqw; margin-top: 1.6cqw; font-size: 1.08cqw; }
+.facts dt { font-family: "Galmuri11", monospace; color: var(--accent); font-size: .95cqw; padding-top: .15cqw; }
+.facts dd { margin: 0; color: var(--ink-soft); word-break: keep-all; }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1cqw; }
+.stat { border-top: 3px solid var(--accent); padding-top: .8cqw; }
+.stat b { font-size: 2cqw; font-weight: 900; display: block; line-height: 1.1; }
+.stat span { font-size: .92cqw; color: var(--ink-soft); }
+.stats-note { font-size: .82cqw; color: var(--ink-soft); }
+
+/* 그 밖의 일 카드 */
+.mini { border: 2px solid var(--line); border-radius: 4px; padding: 1cqw 1.2cqw; display: flex; flex-direction: column; gap: .5cqw; }
+.mini b { font-size: 1.15cqw; }
+.mini p { font-size: .98cqw; line-height: 1.5; }
+.mini .num { font-size: 1.5cqw; font-weight: 900; color: var(--accent); }
+
+/* 한짝 10벌 */
+.sets { display: grid; grid-template-columns: repeat(5, 1fr); gap: .3cqw 0; }
+.sets img { height: 8.2cqw; width: auto; margin: 0 auto; }
+
+/* 마무리 */
+.closing { justify-content: center; align-items: center; text-align: center; }
+.closing h2 { font-size: 3.2cqw; }
+.closing .rules { grid-template-columns: repeat(3, 1fr); text-align: left; margin: 2.4cqw 0 2cqw; width: 84cqw; }
+.closing { justify-content: center; align-items: center; text-align: center; }
+.closing h2 { font-size: 3.6cqw; margin: .4cqw 0 2.6cqw; }
+.cl3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2cqw; width: 78cqw; }
+.cp .screen > img { aspect-ratio: 16/9; }
+.cp p { margin-top: .9cqw; font-size: 1.1cqw; color: var(--ink-soft); display: flex; justify-content: center; align-items: baseline; gap: .6cqw; }
+.cp p { align-items: center; gap: 1cqw; height: 4cqw; }
+.cp .lg { height: 2.6cqw; width: auto; }
+.cl4 { display: grid; grid-template-columns: repeat(4, auto); justify-content: center; gap: 0; margin-top: 3cqw; border-top: 1px solid var(--line); padding-top: 1.6cqw; width: 78cqw; }
+.cl4 > div { padding: 0 1.8cqw; font-size: 1.1cqw; color: var(--ink); border-left: 1px solid var(--line); }
+.cl4 > div:first-child { border-left: 0; }
+.cl4 span { display: block; font-family: "Galmuri11", monospace; font-size: .85cqw; color: var(--accent); margin-bottom: .3cqw; }
+.cl4 a { color: inherit; text-decoration: none; }
+.closing .contact { font-family: "Galmuri11", monospace; font-size: 1.1cqw; color: var(--ink-soft); line-height: 2; }
+
+/* 하단 탐색 */
+.nav {
+  position: fixed; left: 50%; bottom: 18px; transform: translateX(-50%); z-index: 10;
+  display: flex; gap: 6px; align-items: center;
+  background: rgba(22, 24, 29, .88); padding: 7px 10px; border-radius: 99px;
+}
+.nav button { all: unset; cursor: pointer; width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.35); }
+.nav button[aria-current="true"] { background: #3cc3d2; width: 22px; border-radius: 99px; }
+.nav button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  html { scroll-snap-type: none; }
+  .deck { padding: 16px 16px 90px; gap: 16px; }
+  .nav { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* PDF로 뽑을 때: 한 장 = 한 쪽 */
+@page { size: 1600px 900px; margin: 0; }
+@media print {
+  html, body { background: #fff; }
+  .deck { padding: 0; gap: 0; }
+  .slide { width: 1600px; height: 900px; border-radius: 0; box-shadow: none; break-after: page; }
+  .nav { display: none; }
+}
+/* 2, 3쪽 여백 채우기 */
+section[aria-label="소개"] .row { flex: 1; align-items: stretch; }
+section[aria-label="소개"] .rules { height: 100%; grid-auto-rows: 1fr; gap: 1.4cqw; }
+section[aria-label="소개"] .rule { align-items: center; padding: 1.6cqw 1.8cqw; grid-template-columns: 3.4cqw 1fr; gap: 1.5cqw; }
+section[aria-label="소개"] .rule i { height: 3.4cqw; font-size: 1.3cqw; }
+section[aria-label="소개"] .rule b { font-size: 1.8cqw; }
+section[aria-label="소개"] .rule p { font-size: 1.35cqw; line-height: 1.6; margin-top: .5cqw; }
+section[aria-label="소개"] .timeline { height: 100%; align-content: space-around; gap: 0; }
+section[aria-label="소개"] .tl .when { font-size: 1.15cqw; }
+.tl-logo { display: block; height: 3.2cqw; width: auto; margin: .5cqw 0 .4cqw; }
+.tl-logo.px { image-rendering: pixelated; }
+section[aria-label="소개"] .tl b { font-size: 2cqw; margin: .3cqw 0; }
+section[aria-label="소개"] .tl p { font-size: 1.3cqw; line-height: 1.6; }
+section[aria-label="다루는 것"] .matrix { flex: 1; height: 100%; }
+section[aria-label="다루는 것"] .matrix th { font-size: 1.15cqw; padding: 1cqw .8cqw; }
+section[aria-label="다루는 것"] .matrix td { font-size: 1.3cqw; padding: 1.25cqw .8cqw; }
+section[aria-label="다루는 것"] .matrix td.k { font-size: 1.45cqw; width: 19cqw; }
+section[aria-label="다루는 것"] .matrix .dot { transform: scale(1.3); }
+section[aria-label="다루는 것"] .legend { font-size: 1.15cqw; margin-top: 1.4cqw; }
+/* 전체 여백 정리: 본문 글씨 조금 키우기 */
+.st { grid-template-columns: 5.8cqw 1fr; gap: 1cqw; }
+.steps { gap: .95cqw; }
+.st p { font-size: 1.2cqw; line-height: 1.6; }
+.cap { font-size: 1.02cqw; }
+.ba { gap: 1.2cqw; }
+.ba-row .lab { font-size: 1.12cqw; }
+.bar { height: 1.7cqw; }
+.bar span { font-size: 1.05cqw; }
+.who span { font-size: .95cqw; }
+.note b { font-size: 1.2cqw; } .note p { font-size: 1.12cqw; }
+.mini b { font-size: 1.28cqw; } .mini p { font-size: 1.08cqw; line-height: 1.55; } .mini .num { font-size: 1.65cqw; }
+.facts { font-size: 1.18cqw; gap: .65cqw 1.4cqw; } .facts dt { font-size: 1cqw; }
+.stat b { font-size: 2.2cqw; } .stat span { font-size: 1cqw; }
+/* 장별 빈 공간 정리 (그림 비율은 건드리지 않음) */
+section[aria-label="프로젝트 목록"] .pcards { flex: none; margin: auto 0; padding-bottom: 2cqw; }
+section[aria-label="프로젝트 목록"] .pcard p { font-size: 1.2cqw; }
+section[aria-label="한짝 기획 판단"] .col p { font-size: 1.2cqw; line-height: 1.6; }
+section[aria-label="한짝 기획 판단"] .quote { font-size: 1.25cqw; }
+section[aria-label="AIVO 문제 해결"] .steps { gap: 1.3cqw; }
+.fvs { display: grid; gap: 1.3cqw; }
+.fv { display: grid; grid-template-columns: 25cqw 1fr; gap: 1.4cqw; align-items: center; }
+.fv .n { font-family: "Galmuri11", monospace; font-size: .95cqw; color: var(--accent); }
+.fv b { display: block; font-size: 1.4cqw; color: var(--ink); margin: .3cqw 0 .2cqw; }
+.fv p { font-size: 1.2cqw; line-height: 1.55; }
+section[aria-label="AIVO 표지"] .left { width: 33%; }
+section[aria-label="AIVO 이 서비스는"] .steps3 .screen > img { aspect-ratio: 16 / 13; }
+section[aria-label="AIVO 이 서비스는"] .steps3 p { font-size: 1.35cqw; }
+section[aria-label="AIVO 문제 해결"] .row { align-items: center; }
+section[aria-label="DEVIANT 무기 차별화"] .row > .col:last-child { justify-content: center; }
+section[aria-label="DEVIANT 무기 차별화"] .row { align-items: center; }
+section[aria-label="한짝 결과와 몬스터"] .sets img { height: 11.5cqw; }
+section[aria-label="한짝 결과와 몬스터"] .sets { gap: 1.2cqw 0; margin-top: 1cqw; }
+section[aria-label="DEVIANT 전투 손맛"] .row { align-items: center; }
+section[aria-label="DEVIANT 전투 손맛"] .st p { font-size: 1.32cqw; }
+section[aria-label="DEVIANT 그 밖에"] .mini p { font-size: 1.25cqw; }
+.uishots .screen > img { aspect-ratio: 16 / 12.5; object-position: center top; }
+section[aria-label="한짝 UI 디자인"] .about p { font-size: 1.3cqw; }
+section[aria-label="DEVIANT 픽셀 아트 통일"] .st p { font-size: 1.3cqw; }
+section[aria-label="DEVIANT 무기 차별화"] .st p { font-size: 1.32cqw; }
+section[aria-label="AIVO 문제 해결"] .row > .col:first-child { flex: 1.25 !important; }
+section[aria-label="AIVO 문제 해결"] .st p { font-size: 1.38cqw; line-height: 1.65; }
+section[aria-label="AIVO 문제 해결"] .steps { gap: 2cqw; }
+
+/* 「이 게임은」 장: 기술 이야기 전에 어떤 게임인지 */
+.about { display: grid; gap: 1.5cqw; align-content: start; }
+.about div { border-top: 2px solid var(--line); padding-top: .9cqw; }
+.about b { display: block; font-size: 1.45cqw; color: var(--ink); margin-bottom: .3cqw; }
+.about p { font-size: 1.22cqw; line-height: 1.62; }
+.about .icons { display: flex; gap: .5cqw; margin-top: .6cqw; align-items: center; }
+.about .icons img { height: 2.6cqw; width: auto; }
+.about .icons.ink img { height: 2cqw; }
+.flow { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0; margin-top: .4cqw; }
+.flow > div { position: relative; padding: 0 1cqw; text-align: center; }
+.flow > div + div::before { content: ""; position: absolute; left: -.7cqw; top: 2.4cqw; border: .7cqw solid transparent; border-left-color: var(--muted); }
+.flow .pic { height: 5.6cqw; display: flex; align-items: center; justify-content: center; gap: .3cqw; }
+.flow .pic img { max-height: 4.6cqw; width: auto; }
+.flow .pic img.s { max-height: 3cqw; }
+.flow b { display: block; font-size: 1.25cqw; color: var(--ink); margin-top: .5cqw; }
+.flow p { font-size: 1.02cqw; line-height: 1.5; margin-top: .2cqw; }
+.flow .n { font-family: "Galmuri11", monospace; font-size: .9cqw; color: var(--accent); }
+.steps3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6cqw; }
+.steps3 .n { font-family: "Galmuri11", monospace; font-size: .95cqw; color: var(--accent); }
+.steps3 b { display: block; font-size: 1.4cqw; color: var(--ink); margin: .5cqw 0 .25cqw; }
+.steps3 p { font-size: 1.22cqw; line-height: 1.6; }
+.steps3 .screen > img { aspect-ratio: 16 / 12; }
+.steps3 b { font-size: 1.55cqw; }
+.about .icons img { height: 3.4cqw; }
+.about .icons.ink img { height: 2.6cqw; }
+.flow .pic { height: 6.4cqw; }
+.flow .pic img { max-height: 5.4cqw; }
+.flow .pic img.s { max-height: 3.8cqw; }
+
+.sets29 { display: grid; grid-template-columns: repeat(10, 1fr); gap: .4cqw .2cqw; margin-top: .4cqw; }
+.sets29 img { height: 8.6cqw; width: auto; margin: 0 auto; }
+.parts18 { display: flex; align-items: flex-end; gap: .3cqw; flex-wrap: nowrap; }
+.parts18 img { height: 4.6cqw; width: auto; }
+.faces13 { display: flex; gap: .9cqw; margin-top: 1cqw; }
+.faces13 img { height: 4.4cqw; width: auto; border-radius: 4px; background: #faf7f2; }
+
+.sets-more { display: grid; grid-template-columns: repeat(10, 1fr); gap: .5cqw .1cqw; margin-top: 1.4cqw; }
+.sets-more img { height: 5.6cqw; width: auto; margin: 0 auto; }
+
+/* 역량 장 */
+/* 맡은 부분 두 칸 */
+.ar2 { flex:1; display:grid; grid-template-columns:1fr 1fr; gap:2.4cqw; min-height:0; }
+.ar { display:flex; flex-direction:column; gap:.8cqw; min-height:0; }
+.ar + .ar { border-left:2px solid var(--line); padding-left:2.4cqw; }
+.ar-h { display:flex; align-items:baseline; gap:.8cqw; }
+.ar-h .no { font-family:"Galmuri11",monospace; font-size:1cqw; color:#fff; background:var(--accent); padding:.15cqw .55cqw; border-radius:3px; }
+.ar-h h3 { font-size:2.3cqw; line-height:1.1; }
+.ar-h small { font-size:1cqw; color:var(--ink-soft); }
+.ar-t { font-size:1.35cqw; font-weight:700; }
+.ar-p { font-size:1.08cqw; line-height:1.6; color:var(--ink-soft); min-height:5.2cqw; }
+.ar-p strong { color:var(--ink); }
+.ar-v { display:grid; grid-template-columns:1fr 1fr; gap:.7cqw; }
+.ar-v .screen > img { aspect-ratio:16/11; }
+.ar .ar-v .screen.lt.hud, .ar .ar-v .screen.lt.hud > img { background:#f8ecdc; }
+.ar .ar-v .screen.lt.hud > img { object-fit:contain; padding:0 3%; }
+.ar .ar-v .screen.wide { grid-column:1 / -1; width:86%; justify-self:center; }
+.ar .ar-v .screen.wide > img { aspect-ratio:16/9; object-fit:cover; }
+
+.ar-v .screen.lt { background:#fff; border:2px solid var(--line); }
+.ar-v .screen.lt > img { object-fit:contain; background:#fff; }
+.ar-r { height:12.5cqw; display:flex; align-items:center; }
+.ar-r .ba { gap:.55cqw; }
+.ar-r .ba-row .lab { margin-bottom:.1cqw; }
+.ar-r .bar { height:1.4cqw; margin-top:.2cqw; }
+.ar-r .ba { width:100%; }
+.st3 { display:grid; grid-template-columns:1fr auto 1fr auto 1fr; align-items:center; gap:.5cqw; width:100%; }
+.st3 > i { font-style:normal; color:var(--muted); font-weight:900; font-size:1.4cqw; }
+.st3 > div { text-align:center; }
+.st3 .pv { height:9.2cqw; border:2px solid var(--line); border-radius:6px; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.st3 .pv img { max-height:100%; max-width:100%; object-fit:contain; }
+.st3 .me .pv { border-color:var(--accent); }
+.st3 span { display:block; font-size:.92cqw; font-weight:700; color:var(--accent); margin-top:.3cqw; }
+.st3.tx { height:100%; }
+.st3.tx > div { border:2px solid var(--line); border-radius:6px; padding:.8cqw .6cqw; font-size:1.1cqw; line-height:1.5; height:100%; display:flex; align-items:center; justify-content:center; }
+.st3.tx > div.me { border-color:var(--accent); background:var(--accent-soft); font-weight:700; }
+.ar-m { display:grid; grid-template-columns:repeat(3,1fr); gap:.6cqw; }
+.ar-m > div { border:2px solid var(--line); border-radius:6px; padding:.6cqw .8cqw; }
+.ar-m b { display:block; font-size:1.4cqw; font-weight:900; color:var(--accent); }
+.ar-m p { font-size:.92cqw; line-height:1.4; color:var(--ink-soft); }
+.ar .contrib { margin-top:auto; padding:.7cqw 1cqw; gap:.8cqw; }
+.ar .contrib p { font-size:1.02cqw; }
+.ar .note-s { font-size:.86cqw; color:var(--ink-soft); }
+.icr { width:100%; display:grid; gap:.6cqw; }
+.icr > div { display:flex; align-items:center; gap:1cqw; border:2px solid var(--line); border-radius:6px; padding:.4cqw .8cqw; }
+.icr span { flex:none; width:3cqw; font-size:.95cqw; font-weight:700; color:var(--accent); }
+.icr p { display:flex; gap:.7cqw; align-items:center; }
+.icr img { height:2.7cqw; width:auto; }
+.icr.sm { gap:.4cqw; margin-top:1.1cqw; }
+.icr.sm > div { padding:.15cqw .8cqw; }
+.icr.sm img { height:2.3cqw; }
+.ar-sub { font-size:1.35cqw; font-weight:700; color:var(--ink); margin-top:1.3cqw; }
+.ar-sub small { font-weight:400; color:var(--ink-soft); margin-left:.4cqw; font-size:.92cqw; }
+.st5 { display:grid; grid-template-columns:1fr auto 1fr auto 1fr auto 1fr auto 1fr; align-items:start; gap:.35cqw; width:100%; }
+.st5 > i { font-style:normal; color:var(--muted); font-weight:900; font-size:1.2cqw; align-self:center; margin-bottom:1.6cqw; }
+.st5 > div { text-align:center; }
+.st5 .pv { height:8.2cqw; border:2px solid var(--line); border-radius:6px; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden; }
+.st5 .pv img { max-height:100%; max-width:100%; object-fit:contain; }
+.st5 .pv.code { background:var(--screen); padding:.5cqw; align-items:flex-start; justify-content:flex-start; }
+.st5 .pv.code code { font-size:.62cqw; line-height:1.45; color:#e8e8e8; text-align:left; white-space:normal; }
+.st5 .me .pv { border-color:var(--accent); }
+.st5 span { display:block; font-size:.82cqw; line-height:1.3; font-weight:700; color:var(--accent); margin-top:.3cqw; }
+.wk { display:grid; grid-template-columns:1fr 1.35fr 1fr; gap:.6cqw; height:10.4cqw; }
+.wkc { color:var(--accent); text-decoration: underline; text-decoration-thickness: .22cqw; text-underline-offset: .3em; }
+.wk > div { border:2px solid var(--line); border-radius:8px; background:#fff; display:flex; flex-direction:column; overflow:hidden; }
+.wk > div > b { background:var(--screen); color:#fff; font-size:1.05cqw; padding:.5cqw .8cqw; }
+.wk > div > p { flex:1; display:flex; flex-direction:column; justify-content:center; font-size:1cqw; line-height:1.6; padding:.6cqw .9cqw; color:var(--ink-soft); }
+.wk > div > p strong { color:var(--ink); }
+.wk > div.me { border-color:var(--accent); }
+.wk > div.me > b { background:var(--accent); }
+.ar-p.sm { min-height:0; margin-top:-.4cqw; }
+
+.cool { font-family:"Black Han Sans",sans-serif; font-weight:400; display:inline-block; transform:skewX(-10deg); position:relative; top:.12em; color:var(--accent); font-size:1.12em; letter-spacing:.01em; margin-right:.2cqw; }
+.sk { text-decoration: underline wavy var(--accent); text-decoration-thickness: 2px; text-underline-offset: .28em; }
+.bn { font-family:"Black Han Sans",sans-serif; font-weight:400; color:var(--accent); font-size:1.45em; line-height:1; margin:0 .1cqw; }
+.pl { display:inline-block; background:var(--accent); color:#fff; border-radius:999px; padding:0 .6cqw; font-size:.9em; line-height:1.4; }
+.pl.ol { background:#fff; color:var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+.rbtn { display:inline-block; background:#e5484d; color:#fff; border:2px solid #7a1f22; border-radius:6px; box-shadow: inset 0 -.25cqw 0 #b3262b, 0 .15cqw 0 #7a1f22; padding:.05cqw .6cqw .15cqw; line-height:1.35; }
+.mk { background:linear-gradient(transparent 55%, var(--accent-soft) 55%); box-shadow: 0 0 0 0; padding:0 .15cqw; }
+.t-hj .mk, .t-aivo .mk { background:linear-gradient(transparent 55%, color-mix(in srgb, var(--accent) 28%, #fff) 55%); }
+.st4 { display:inline-flex; gap:.25cqw; vertical-align:middle; margin:0 .2cqw; }
+.st4 i { font-style:normal; width:1.5cqw; height:1.5cqw; border-radius:50%; background:var(--accent); color:#fff; font-size:.8cqw; display:inline-flex; align-items:center; justify-content:center; }
+.pen { position:relative; display:inline-block; padding:0 .4cqw; }
+.pen::before { content:""; position:absolute; inset:-.35cqw -.2cqw; border:2px solid #e5484d; border-radius:50%; transform:rotate(-4deg); }
+.pen::after { content:"✓"; position:absolute; right:-1.1cqw; top:-.9cqw; color:#e5484d; font-size:1.1cqw; font-weight:900; }
+.mono { color:#8a8178; background:linear-gradient(#ece8e3,#ece8e3) no-repeat 0 100% / 100% 45%; padding:0 .15cqw; }
+.rb-t { background:linear-gradient(90deg,#e5484d,#f08c00,#2f9e44,#1c7ed6,#7048e8); -webkit-background-clip:text; background-clip:text; color:transparent; }
+.rainbow { background:linear-gradient(90deg,#ffe1e1,#fff0c9,#d9f5e1,#dcecff,#e9e1ff) no-repeat 0 100% / 100% 45%; padding:0 .15cqw; }
+.tl3 { display:grid; grid-template-columns:repeat(3,1fr); gap:.6cqw; margin-top:-.2cqw; }
+.tl3 .screen img { aspect-ratio:16/11; width:100%; object-fit:cover; display:block; }
+.kn { display:grid; grid-template-columns:repeat(3,1fr); gap:.6cqw; width:100%; }
+.kn > div { border:2px solid var(--line); border-radius:6px; padding:1cqw; }
+.kn b { display:block; font-size:1.7cqw; color:var(--accent); }
+.kn span { font-size:.95cqw; color:var(--ink-soft); }
+.fx2 { display:flex; flex-direction:column; gap:.55cqw; margin-top:-.1cqw; }
+.fx2 > div { display:grid; grid-template-columns:6.2cqw 1fr; align-items:center; }
+.fx2 span { font-size:.92cqw; font-weight:700; color:var(--accent); }
+.fx2 p { display:flex; flex-wrap:wrap; gap:.4cqw; margin:0; }
+.fx2 i { font-style:normal; font-size:.95cqw; padding:.35cqw .8cqw; border:2px solid var(--line); border-radius:999px; background:#fff; color:var(--ink); }
+.hset { display:grid; grid-template-columns:repeat(5,1fr); gap:.2cqw; background:#fff; border:2px solid var(--line); border-radius:8px; padding:.5cqw; }
+.hset { position:relative; }
+.hset .go { position:absolute; right:-4.6cqw; top:50%; transform:translateY(-50%); z-index:2; background:var(--accent); color:#fff; font-size:.85cqw; font-weight:700; padding:.45cqw 1.6cqw .45cqw .8cqw; clip-path:polygon(0 0,calc(100% - 1cqw) 0,100% 50%,calc(100% - 1cqw) 100%,0 100%); white-space:nowrap; }
+.hset img { width:100%; height:6.4cqw; object-fit:contain; }
+.hmon2 { background:#fff; border:2px solid var(--line); border-radius:8px; padding:.6cqw; margin-top:-.2cqw; }
+.hmon2 img { width:100%; display:block; }
+.hmon { display:grid; grid-template-columns:1fr 1fr 1fr; gap:.6cqw; margin-top:-.2cqw; }
+.hmon .pv { border:2px solid var(--line); border-radius:8px; background:#fff; display:flex; flex-direction:column; align-items:center; padding:.4cqw; }
+.hmon .pv img { height:8cqw; width:auto; }
+.hmon .pv span { font-size:.82cqw; color:var(--ink-soft); text-align:center; line-height:1.35; }
+.hmon .pv span b { color:var(--ink); }
+.kn1 { border:2px solid var(--line); border-radius:8px; padding:.5cqw .9cqw; display:grid; grid-template-columns:auto 1fr; align-items:baseline; gap:.15cqw .6cqw; align-content:center; }
+.kn1 b { font-size:1.5cqw; color:var(--accent); }
+.kn1 span { font-size:.85cqw; color:var(--ink-soft); }
+.demo { display:inline-flex; align-self:flex-start; width:fit-content; align-items:center; gap:.6cqw; margin-top:.9cqw; padding:.5cqw .9cqw; border:2px solid var(--accent); border-radius:999px; font-size:.85cqw; color:var(--ink-soft); text-decoration:none; }
+.demo b { color:var(--accent); }
+.s5go { display:flex; justify-content:flex-end; margin:-.7cqw 0 -.7cqw; padding-right:4.4cqw; }
+.s5go i { font-style:normal; font-weight:900; font-size:2cqw; line-height:1; color:var(--accent); transform:rotate(90deg); }
+.s5 { border:2px solid var(--accent); border-radius:8px; padding:.5cqw; }
+.s5l { display:block; text-align:center; font-size:.82cqw; font-weight:700; color:var(--accent); margin-top:.35cqw; }
+.s5l small { font-weight:400; color:var(--ink-soft); margin-left:.3cqw; }
+.st5.s4 { grid-template-columns:1fr auto 1fr auto 1fr auto 1fr; }
+.st5 .pv.dk { background:#000; }
+.t-hj .trio img { height:9cqw; }
+.wdg { display:grid; grid-template-columns:1.96fr 1fr; gap:.6cqw; margin-top:1cqw; }
+.wdg .sm2 { display:flex; flex-direction:column; gap:.6cqw; }
+.wdg img { width:100%; aspect-ratio:16/9; object-fit:cover; display:block; }
+.wds { margin-top:1cqw; gap:.8cqw; }
+.wds .st p { font-size:1.1cqw; }
+.wdn2 { margin-top:1.3cqw; height:5.2cqw; }
+.ctst { margin-top:1cqw; background:#fff; border:2px solid var(--line); border-radius:8px; padding:.4cqw .6cqw .5cqw; }
+.ctst > div { display:grid; grid-template-columns:repeat(6,1fr); gap:.3cqw; }
+.ctst img { width:100%; height:5.6cqw; object-fit:contain; }
+.ctst span { display:block; text-align:center; font-size:.8cqw; color:var(--ink-soft); margin-top:.2cqw; }
+.wd { margin-top:1cqw; }
+.wd img { width:100%; aspect-ratio:16/7.1; object-fit:cover; object-position:center 30%; display:block; }
+.wdr { display:flex; gap:.7cqw; margin-top:.7cqw; align-items:stretch; }
+.wdr .screen { flex:1.1; }
+.wdr .screen img { width:100%; aspect-ratio:16/7.4; object-fit:cover; display:block; }
+.wdn { flex:1; display:grid; grid-template-columns:repeat(3,1fr); gap:.4cqw; }
+.wdn > div { background:var(--accent-soft,#fff1e6); border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.wdn b { font-size:2cqw; color:var(--accent); line-height:1.1; }
+.wdn span { font-size:.78cqw; color:var(--ink-soft); }
+.ag2 { display:grid; grid-template-columns:1fr 1fr; gap:.6cqw; margin-top:.4cqw; }
+.ag2 .screen, .ag1 .screen { position:relative; }
+.ag2 img { width:100%; aspect-ratio:1600/810; object-fit:cover; object-position:left top; display:block; }
+.ag1 { display:grid; grid-template-columns:1fr 1fr; gap:.6cqw; margin-top:.4cqw; }
+.ag1 img { width:100%; aspect-ratio:1600/818; object-fit:cover; object-position:left top; display:block; }
+.ag2 em, .ag1 em { position:absolute; left:.4cqw; bottom:.4cqw; font-style:normal; font-size:.78cqw; font-weight:700; color:#fff; background:var(--accent); padding:.15cqw .5cqw; border-radius:4px; }
+.ags { margin-top:1cqw; gap:.9cqw; }
+.ags .st span { min-width:6.2cqw; }
+.acon { display:flex; align-items:center; gap:2cqw; background:#f1f0ff; border-radius:10px; padding:2.4cqw 2.4cqw; margin-top:.6cqw; }
+.acon img { width:12cqw; }
+.acon span { font-size:1.6cqw; color:var(--ink); line-height:1.4; }
+.acon b { color:var(--accent); }
+.aflow { display:grid; grid-template-columns:repeat(4,1fr); gap:1.2cqw; margin-top:1.2cqw; }
+.aflow > div { position:relative; background:#fff; border:2px solid var(--line); border-radius:10px; padding:1.4cqw 1cqw; min-height:11cqw; }
+.aflow > div:not(:last-child)::after { content:'›'; position:absolute; right:-1cqw; top:50%; transform:translateY(-50%); color:var(--accent); font-weight:900; font-size:1.4cqw; }
+.aflow i { font-style:normal; display:inline-block; width:2cqw; height:2cqw; line-height:2cqw; text-align:center; border-radius:50%; background:var(--accent); color:#fff; font-size:.85cqw; font-weight:700; }
+.aflow b { display:block; font-size:1.35cqw; margin:.5cqw 0 .3cqw; color:var(--ink); }
+.aflow p { font-size:1cqw; line-height:1.45; color:var(--ink-soft); }
+.arep, .arep2 { position:relative; margin-top:.4cqw; }
+.arep img { width:100%; display:block; }
+.arep2 { width:74%; }
+.arep2 img { width:100%; display:block; }
+.arep .co { position:absolute; background:var(--accent); color:#fff; font-size:.9cqw; font-weight:700; padding:.25cqw .6cqw; border-radius:4px; box-shadow:0 2px 6px rgba(0,0,0,.25); }
+.arep2 em { position:absolute; left:.4cqw; bottom:.4cqw; font-style:normal; font-size:.78cqw; font-weight:700; color:#fff; background:var(--accent); padding:.15cqw .5cqw; border-radius:4px; }
+.aflow.v { grid-template-columns:1fr; gap:1.3cqw; margin-top:1.4cqw; }
+.aflow.v > div { min-height:0; padding:1.4cqw 1.2cqw; display:grid; grid-template-columns:2.4cqw 6cqw 1fr; align-items:center; }
+.aflow.v > div:not(:last-child)::after { content:none; }
+.aflow.v b { margin:0; }
+.rp .arep img { width:100%; display:block; }
+.rp em { position:absolute; left:.4cqw; bottom:.4cqw; font-style:normal; font-size:.78cqw; font-weight:700; color:#fff; background:var(--accent); padding:.15cqw .5cqw; border-radius:4px; }
+.rlist { display:grid; grid-template-columns:1fr 1fr; gap:.7cqw 1.6cqw; margin-top:.4cqw; }
+.rlist > div { display:flex; gap:.8cqw; align-items:baseline; }
+.rlist span { flex:none; min-width:6.6cqw; text-align:center; background:var(--accent); color:#fff; font-size:.9cqw; font-weight:700; padding:.2cqw .5cqw; border-radius:4px; }
+.rlist p { font-size:.95cqw; line-height:1.45; color:var(--ink-soft); }
+.g6 { gap:.5cqw .6cqw; }
+.chk { display:flex; align-items:center; gap:.8cqw; margin-top:.4cqw; }
+.cbx { flex:1; border:2px solid var(--line); border-radius:10px; padding:.6cqw 1cqw; text-align:center; background:#fff; }
+.cbx small { display:block; font-size:.85cqw; color:var(--ink-soft); margin-bottom:.4cqw; }
+.cbx b { font-size:1.3cqw; color:var(--ink); }
+.cbx.ok { border-color:var(--accent); background:#f1f0ff; }
+.cbx.ok b { color:var(--accent); }
+.cne, .cgo { font-size:1.8cqw; font-weight:900; color:var(--accent); }
+.chk4 { gap:.6cqw; margin-top:.6cqw; }
+.chk4 .st { grid-template-columns:7.6cqw 1fr; }
+.chk4 .st p { line-height:1.55; }
+.rp2 { display:grid; grid-template-columns:1fr 1fr; gap:.7cqw; margin-top:.3cqw; }
+.rcol { display:flex; flex-direction:column; gap:.6cqw; }
+.rs { position:relative; }
+.rs img { width:100%; display:block; }
+.rs em { position:absolute; left:.4cqw; bottom:.4cqw; font-style:normal; font-size:.8cqw; font-weight:700; color:#fff; background:var(--accent); padding:.15cqw .5cqw; border-radius:4px; }
+.rnote p { font-size:1cqw; line-height:1.5; color:var(--ink-soft); margin:.15cqw 0; }
+.rnote b { color:var(--accent); margin-right:.3cqw; }
+.aflow .tg { font-style:normal; display:inline-block; font-size:.78cqw; font-weight:700; color:var(--accent); background:#eceaff; border-radius:4px; padding:.05cqw .4cqw; margin-right:.4cqw; }
+.aflow.v p { line-height:1.6; }
+.kit { display:grid; grid-template-columns:1.05fr .95fr 1.15fr; gap:.5cqw; margin-top:.3cqw; background:#e9eef0; border-radius:8px; padding:.5cqw; }
+.kc { background:#fff; border-radius:6px; padding:.6cqw; display:flex; flex-direction:column; align-items:center; justify-content:space-between; gap:.4cqw; }
+.kc span { font-size:.8cqw; font-weight:700; color:var(--ink); text-align:center; }
+.kp img { width:100%; }
+.kb > div { display:flex; align-items:center; gap:.4cqw; width:100%; }
+.kb img { width:72%; image-rendering:pixelated; }
+.kb em { font-style:normal; font-size:.72cqw; color:var(--ink-soft); }
+.ki > div { display:flex; gap:.3cqw; align-items:center; justify-content:center; }
+.ki > div img { width:2.1cqw; height:2.1cqw; object-fit:contain; image-rendering:pixelated; }
+.ki .hp { width:95%; }
+.ssub { font-size:.95cqw; font-weight:700; color:var(--ink); margin:.6cqw 0 .35cqw; }
+.shots { gap:.4cqw; }
+.shots .screen { border-width:2px; }
+.shots img { aspect-ratio:16/9; width:100%; object-fit:cover; display:block; }
+.uib { display:flex; gap:.7cqw; align-items:stretch; margin-top:1cqw; }
+.uimain { position:relative; flex:1.9; border:3px solid #2a2320; border-radius:10px; overflow:hidden; }
+.uimain img { width:100%; display:block; }
+.uimain .co { position:absolute; background:var(--accent); color:#fff; font-size:.82cqw; font-weight:700; padding:.25cqw .55cqw; border-radius:4px; box-shadow:0 2px 6px rgba(0,0,0,.25); white-space:nowrap; }
+.uiside { flex:1; display:flex; flex-direction:column; gap:.6cqw; }
+.uiside .screen { flex:1; }
+.uiside .screen img { width:100%; height:100%; object-fit:cover; object-position:left top; }
+.uiside span { font-size:.9cqw; color:var(--ink-soft); text-align:center; line-height:1.35; }
+.mflow { display:flex; gap:1cqw; align-items:center; margin-top:1cqw; margin-bottom:1.2cqw; }
+.mflow .screen { flex:1.45; }
+.mflow .screen img { aspect-ratio:16/11; width:100%; object-fit:cover; }
+.mflow .fl { flex:1; display:flex; flex-direction:column; gap:.8cqw; }
+.mflow .fr { display:flex; align-items:center; gap:.6cqw; font-size:1.05cqw; color:var(--ink); }
+.mflow .fr i { font-style:normal; color:var(--accent); font-weight:900; }
+.mflow .cur { min-width:5.4cqw; text-align:center; padding:.45cqw .6cqw; border-radius:6px; font-size:.95cqw; }
+.mflow .c1 { background:#fff1d6; color:#9a6400; border:2px solid #f0c060; }
+.mflow .c2 { background:#ece4ff; color:#6a46c8; border:2px solid #b9a2f0; }
+.mflow small { font-size:.85cqw; color:var(--ink-soft); line-height:1.45; }
+.hst { gap:.7cqw; margin-top:.6cqw; }
+.hst .st p { font-size:1cqw; line-height:1.45; }
+.cap-slide { display:flex; flex-direction:column; }
+.contrib { margin-top: 1.2cqw; display:flex; align-items:center; gap:1.2cqw; padding: .9cqw 1.3cqw; background: var(--accent-soft); border-radius: 8px; }
+.contrib b { flex: none; background: var(--accent); color:#fff; font-size: 1cqw; padding: .3cqw .8cqw; border-radius: 4px; }
+.contrib p { font-size: 1.2cqw; font-weight: 700; color: var(--ink); }
+.pipe5 { display:grid; grid-template-columns: repeat(5, 1fr); gap: 1.6cqw; position: relative; margin-top: .4cqw; }
+.pipe5 > div { display:flex; flex-direction:column; gap:.6cqw; min-height:0; position: relative; }
+.pipe5 > div:not(:last-child)::after { content:'›'; position:absolute; right:-1.25cqw; top: 45%; font-size: 2cqw; color: var(--muted); font-weight: 900; }
+.pipe5 .n { font-size: 1cqw; font-weight: 800; color: var(--accent); }
+.pipe5 .pv { height: 23cqw; border: 2px solid var(--line); border-radius: 8px; overflow: hidden; display:flex; align-items:center; justify-content:center; }
+.pipe5 .me .pv { border-color: var(--accent); }
+.pipe5 .pv img { width: 100%; height: 100%; object-fit: contain; }
+.pipe5 .pv.prompt { background: #1d2027; align-items: flex-start; padding: 1cqw; }
+.pipe5 .pv code { color: #cfe8ec; font-size: .82cqw; line-height: 1.55; font-family: Consolas, monospace; white-space: normal; }
+.pipe5 p { font-size: 1.02cqw; line-height: 1.5; color: var(--ink-soft); }
+.cap-slide .mini { padding: .8cqw 1.1cqw; }
+
+.band { display:grid; grid-template-columns: 22cqw 1fr; gap: 1.6cqw; align-items: center; padding: 1.4cqw 0; border-top: 2px solid var(--line); }
+.band + .band { margin-top: .6cqw; }
+.bt { display:flex; flex-direction:column; gap:.5cqw; }
+.bt .n, .hn { font-size: .95cqw; font-weight: 800; color: var(--accent); }
+.bt b, .hb { font-size: 1.45cqw; font-weight: 900; }
+.bt p, .hp { font-size: 1.05cqw; line-height: 1.6; color: var(--ink-soft); }
+.bi3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: .9cqw; }
+.bi3 .screen img { width:100%; height:14cqw; object-fit: cover; }
+.pipe5.sm .pv { height: 15cqw; }
+.pipe5.sm { gap: 1.3cqw; }
+.pipe5.sm .pv code { font-size: .72cqw; }
+.half { flex: 1; gap: .55cqw; }
+.chips { display:grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: .9cqw; margin-top: 1.2cqw; flex: 1; }
+.chips > div { display:flex; flex-direction:column; justify-content:center; }
+.chips > div { border: 2px solid var(--line); border-radius: 6px; padding: .8cqw 1cqw; }
+.chips b { font-size: 1.25cqw; } .chips p { font-size: 1.08cqw; line-height: 1.5; color: var(--ink-soft); margin-top: .3cqw; }
+
+.cover .hello .ph-play.swap { border: none; position: relative; overflow: hidden; width: 9cqw; height: 9cqw; }
+.ph-play.swap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph-play.swap img + img { animation: playswap 6s ease-in-out infinite; opacity: 0; }
+@keyframes playswap { 0%,40% { opacity: 0; } 50%,90% { opacity: 1; } 100% { opacity: 0; } }
+@media print { .ph-play.swap img + img { animation: none; opacity: 0; } }
+
+.pipe5.hjp .pv { height: 15.5cqw; background: #000; }
+.pipe5.hjp .me .n { color: #e07b28; } .pipe5.hjp .me .pv { border-color: #e07b28; }
+.trio { display:grid; grid-template-columns: repeat(3,1fr); gap:.7cqw; }
+.trio > div { background:#1e1e22; border-radius:6px; display:flex; flex-direction:column; align-items:center; padding:.4cqw; border:2px solid transparent; }
+.trio > div.me { border-color:#e07b28; }
+.trio img { height: 9.5cqw; object-fit: contain; }
+.trio span { font-size: .85cqw; color: #ddd; margin-top:.2cqw; }
+
+/* ===== HTML 전용 효과 (인쇄·PDF 빌드에는 적용 안 됨) ===== */
+@media screen {
+  html.fx .slide .rv { opacity: 0; translate: 0 6px; transition: opacity .45s ease, translate .45s ease; transition-delay: var(--d, 0s); }
+  html.fx .slide.in .rv { opacity: 1; translate: none; }
+  html.fx .cover h1 .tyl { position: relative; display: inline-block; }
+  html.fx .cover h1 .gh { visibility: hidden; }
+  html.fx .cover h1 .ty { position: absolute; left: 0; top: 0; white-space: nowrap; }
+  html.fx .cover h1 .tw-c { display: inline-block; width: .07em; height: .95em; margin-left: .06em; background: var(--accent); translate: 0 .14em; animation: twc .9s steps(1) infinite; }
+  html.fx .cover h1 .tw-c.off { opacity: 0; transition: opacity .3s; animation: none; }
+  @keyframes twc { 50% { opacity: 0; } }
+  html.fx .slide .mk, html.fx .slide .mono, html.fx .slide .rainbow { background-size: 0% 45%; transition: background-size .7s ease .5s; }
+  html.fx .slide .mk { background-size: 0% 100%; }
+  html.fx .slide.in .mk { background-size: 100% 100%; }
+  html.fx .slide.in .mono, html.fx .slide.in .rainbow { background-size: 100% 45%; }
+  html.fx .slide .pen::before { clip-path: inset(0 100% 0 0); transition: clip-path .6s ease .7s; }
+  html.fx .slide.in .pen::before { clip-path: inset(0 0 0 0); }
+  html.fx .slide .pen::after { opacity: 0; transform: scale(.4); transition: opacity .3s ease 1.25s, transform .3s cubic-bezier(.3,1.6,.5,1) 1.25s; }
+  html.fx .slide.in .pen::after { opacity: 1; transform: none; }
+  html.fx .slide .sk { text-decoration-color: transparent; transition: text-decoration-color .5s ease .6s; }
+  html.fx .slide.in .sk { text-decoration-color: var(--accent); }
+  html.fx .slide .wkc { text-decoration-color: transparent; transition: text-decoration-color .5s ease .6s; }
+  html.fx .slide.in .wkc { text-decoration-color: currentColor; }
+  html.fx .slide .st4 i { transform: scale(0); transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+  html.fx .slide.in .st4 i { transform: none; }
+  html.fx .slide.in .st4 i:nth-child(1) { transition-delay: .5s; } html.fx .slide.in .st4 i:nth-child(2) { transition-delay: .65s; }
+  html.fx .slide.in .st4 i:nth-child(3) { transition-delay: .8s; } html.fx .slide.in .st4 i:nth-child(4) { transition-delay: .95s; }
+  html.fx .slide .screen.rv { transition: opacity .6s ease var(--d,0s), translate .6s cubic-bezier(.2,.7,.2,1) var(--d,0s), box-shadow .25s ease; }
+  html.fx .slide.in .screen.rv:hover { transition-delay: 0s; }
+  html.fx .slide .screen:hover { translate: 0 -4px; box-shadow: 0 14px 28px -16px rgba(20,24,32,.55); }
+
+  /* 직무 핵심 강조 */
+  html.fx .slide .cnt { color: var(--accent); font-weight: 800; }
+  /* 단색 → 컬러 쓸기 */
+  html.fx .vwipe .vw-base { position: absolute; inset: .4cqw; width: calc(100% - .8cqw); height: calc(100% - .8cqw); object-fit: cover; border-radius: .45cqw; }
+  html.fx .vwipe > img:not(.vw-base) { position: relative; clip-path: inset(0 100% 0 0); transition: clip-path 1.8s cubic-bezier(.5,0,.3,1) 1s; }
+  html.fx .slide.in .vwipe > img:not(.vw-base) { clip-path: inset(0 0 0 0); }
+  html.fx .vwipe .tag { z-index: 2; }
+  /* 의상 캐릭터 한 명씩 */
+  html.fx .hset img { opacity: 0; scale: .6; transition: opacity .3s ease, scale .45s cubic-bezier(.3,1.6,.5,1); }
+  html.fx .slide.in .hset img { opacity: 1; scale: 1; }
+  /* 파이프라인 단계 차례로 켜기 */
+  html.fx .st5 > div, html.fx .st5 > i, html.fx .s5go, html.fx .s5 .trio > div { opacity: .12; filter: grayscale(1); transition: opacity .4s ease, filter .4s ease; }
+  html.fx .slide.in .st5 > div, html.fx .slide.in .st5 > i, html.fx .slide.in .s5go, html.fx .slide.in .s5 .trio > div { opacity: 1; filter: none; }
+  /* 검수: ≠ 흔들고 도장 */
+  html.fx .chk .cne { color: #e5484d; font-weight: 900; }
+  html.fx .slide.in .chk .cne { animation: neq .5s ease 1.1s 2; }
+  @keyframes neq { 25% { translate: -4px 0; } 75% { translate: 4px 0; } }
+  html.fx .chk .cbx.ok { opacity: 0; scale: 1.5; rotate: -6deg; transition: opacity .2s ease 2.3s, scale .35s cubic-bezier(.3,1.5,.5,1) 2.3s, rotate .35s ease 2.3s; }
+  html.fx .slide.in .chk .cbx.ok { opacity: 1; scale: 1; rotate: 0deg; }
+  /* Jira 월 → 평일 → 금 */
+  html.fx .wk > div { opacity: .15; transition: opacity .4s ease; }
+  html.fx .slide.in .wk > div { opacity: 1; }
+  html.fx .slide.in .wk > div:nth-child(1) { transition-delay: .6s; } html.fx .slide.in .wk > div:nth-child(2) { transition-delay: 1.1s; } html.fx .slide.in .wk > div:nth-child(3) { transition-delay: 1.6s; }
+}
+@media screen and (prefers-reduced-motion: reduce) {
+  html.fx .slide .rv { opacity: 1; translate: none; transition: none; }
+}
+
+@media print { .fs-btn { display: none !important; } }
+/* 전체 화면 발표 모드 (F 키 또는 오른쪽 위 버튼) */
+@media screen {
+  .fs-btn { position: fixed; top: 14px; right: 18px; z-index: 20; all: unset; position: fixed; top: 14px; right: 18px; z-index: 20; cursor: pointer;
+    background: rgba(22,24,29,.82); color: #fff; font-size: 13px; padding: 7px 12px; border-radius: 99px; font-family: inherit; }
+  .fs-btn:hover { background: #16181d; }
+  html { scrollbar-width: none; }
+  html::-webkit-scrollbar { display: none; }
+  body { background: #000; }
+  .deck { gap: 0; padding: 0; }
+  .slide { width: min(100vw, calc(100vh * 16 / 9)); border-radius: 0; box-shadow: none; margin: calc((100vh - min(100vw, calc(100vh * 16 / 9)) * 9 / 16) / 2) 0; }
+  .fs-btn { opacity: .25; transition: opacity .2s; } .fs-btn:hover { opacity: 1; }
+  .nav { opacity: .35; transition: opacity .3s; } .nav:hover { opacity: 1; }
+  html:fullscreen { background: #000; }
+  html:fullscreen body { background: #000; }
+  html:fullscreen .deck { gap: 0; padding: 0; }
+  html:fullscreen .slide { width: min(100vw, calc(100vh * 16 / 9)); border-radius: 0; box-shadow: none; margin: calc((100vh - min(100vw, calc(100vh * 16 / 9)) * 9 / 16) / 2) 0; scroll-snap-align: center; }
+  html:fullscreen .fs-btn { display: none; }
+  html:fullscreen .nav { opacity: 0; transition: opacity .3s; }
+  html:fullscreen .nav:hover { opacity: 1; }
+}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<!-- ═════════ 공통 ═════════ -->
+
+<section class="slide cover" aria-label="표지">
+  <div class="left">
+    <div class="hello">
+      <span class="ph-play swap"><img src="img/play-7.jpg" alt="게임하는 서가은"><img src="img/play-8.jpg" alt=""></span>
+      <p>게임, <b>하는 것도</b> 재밌고<br><b>만드는 것도</b> 재밌습니다</p>
+    </div>
+    <p class="meta">PORTFOLIO 2026</p>
+    <h1>게임 기획과<br><em>테크니컬 아트</em><br>포트폴리오</h1>
+    <p class="name">서가은<small>DEVIANT와 한짝에서 팀장과 아트를, AIVO에서 기획과 프론트엔드를 맡았습니다</small></p>
+    <div class="awards">
+      <span class="award"><b>우수상</b>한짝 (특화 프로젝트)</span>
+      <span class="award"><b>우수상</b>AIVO (공통 프로젝트)</span>
+    </div>
+  </div>
+  <div class="right">
+    <div class="screen c1"><span class="tag">DEVIANT 타이틀 화면</span><img src="dv/title-new.jpg" alt="DEVIANT 타이틀 화면"></div>
+    <div class="screen c2 t-hj"><span class="tag">한짝 실제 플레이</span><img src="media/hj-kitchen.jpg" alt="한짝 실제 플레이"></div>
+    <div class="screen c3"><img src="media/aivo-presentation-report.jpg" alt="AIVO 리포트 화면" style="object-position:top left;"></div>
+  </div>
+</section>
+
+<section class="slide" aria-label="소개">
+  <div class="kicker"><b>ABOUT</b> 소개</div>
+  <h2><em>일하는 방식</em></h2>
+  <div class="row">
+    <div class="col" style="flex:1.25;">
+      <div class="rules">
+        <div class="rule"><i>01</i><div><b>필요한 도구는 직접 만들기, ‘픽셀 작업실’</b><p>필요한 기능만 빠르게 쓰려고 편집기와 시험판 45개를 직접 만들었습니다. 팀원들도 같이 쓰며 Unity에 넣기 전에 함께 바꿔 보고 골라, 방향을 빨리 정할 수 있었습니다.</p></div></div>
+        <div class="rule"><i>02</i><div><b>직접 배워 그림 기준 세우기</b><p>AI로 뽑은 그림은 장마다 그림체가 달랐습니다. 한짝 때는 그대로 썼지만, DEVIANT에서는 독학으로 기준을 세워 에셋 <span class="cnt">95</span>종을 맞췄고 화면이 한 게임처럼 보이게 됐습니다.</p></div></div>
+        <div class="rule"><i>03</i><div><b>반복 작업은 AI로 자동화하기</b><p>의상을 부위별로 다시 생성하면 15번을 해도 색이 맞지 않았습니다. 기본 몸에 옷만 입히는 AI 파이프라인으로 바꿔, 한짝 의상 28세트 190종을 더 빠르고 고르게 만들었습니다.</p></div></div>
+      </div>
+      <p class="legend" style="margin-top:1.2cqw;">코드는 AI와 함께 썼고, 방향과 검수는 제가 정했습니다.</p>
+    </div>
+    <div class="col" style="flex:.85;">
+      <div class="timeline">
+        <div class="tl on"><span class="when">2026.10 ~ 진행 중</span><img class="tl-logo" src="dv/logo-new-trim.png" alt="DEVIANT"><p>자율 프로젝트, 6인, 팀장과 아트<br>Unity 2D 액션 로그라이트</p></div>
+        <div class="tl"><span class="when">2026.08 ~ 09</span><img class="tl-logo px" src="img/hj-logo-trim.png" alt="한짝" style="height:4.4cqw;"><p>특화 프로젝트, 6인, 팀장, 아트, 메뉴 화면, 의상 기획·제작<br>웹 방치형 게임, 실서비스 운영 <strong>우수상</strong></p></div>
+        <div class="tl"><span class="when">2026.07 ~ 08</span><img class="tl-logo" src="img/aivo-logo-trim.png" alt="AIVO" style="height:2.2cqw;"><p>공통 프로젝트, 6인, 기획, 디자인, 프론트엔드<br>AI 발표 면접 코치 웹 서비스 <strong>우수상</strong></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide pfs" aria-label="프로필">
+  <div class="side">
+    <div class="photo"><img src="img/me.jpg" alt="서가은"></div>
+    <p class="nm">서가은</p>
+    <p class="en">SEO GAEUN</p>
+    <p class="ct">seogu0307@gmail.com<br>github.com/Seogaeun03</p>
+  </div>
+  <div class="main">
+    <div class="kicker"><b>PROFILE</b> 프로필</div>
+    <h2>저를 <em>소개합니다</em></h2>
+    <div class="secs">
+      <div>
+        <h3>EDUCATION · AWARDS</h3>
+        <div class="hist">
+          <div><span>2022.03 ~ 2026.02</span><b>동아대학교<br>경영정보학과 졸업</b></div>
+          <div><span>2026.01 ~</span><b>삼성청년SW·AI아카데미<br>15기</b><p>AIVO, 한짝, DEVIANT 개발</p></div>
+          <div class="aw"><span>SSAFY 수상</span><b>공통 프로젝트 우수상</b><p>AIVO, AI 발표 면접 코치</p></div>
+          <div class="aw"><span>SSAFY 수상</span><b>특화 프로젝트 우수상</b><p>한짝, 웹 방치형 게임</p></div>
+        </div>
+      </div>
+      <div>
+        <h3>MAIN TOOLS · 주로 쓰는 툴과 만든 것</h3>
+        <div class="main6">
+          <div><div class="th"><img class="px" src="nx/base-final-tight.png" alt=""></div><div class="row1"><span class="ic" style="background:#7a5cff;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M6 18l2.5-2.5M15.5 8.5L18 6"/></svg></span><b>에테르 AI</b></div><p>DEVIANT 주인공 원화와 움직임 초안</p></div>
+          <div><div class="th"><img src="nx/sets-lineup.jpg" alt=""></div><div class="row1"><span class="ic" style="background:#10a37f;"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3l-5 3 2 4 3-1v12h8V9l3 1 2-4-5-3c0 2-2 3-4 3s-4-1-4-3z"/></svg></span><b>gpt-image</b></div><p>한짝 의상 28세트(190종) 초안</p></div>
+          <div><div class="th"><img src="nx/editor.png" alt="" style="object-position:left top;"></div><div class="row1"><span class="ic" style="background:#1897a6;"><svg viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="6" height="6"/><rect x="9" y="9" width="6" height="6"/><rect x="15" y="15" width="6" height="6"/><rect x="15" y="3" width="6" height="6" opacity=".5"/><rect x="3" y="15" width="6" height="6" opacity=".5"/></svg></span><b>픽셀 작업실</b></div><p>직접 만든 편집기와 시험판 45개</p></div>
+          <div><div class="th"><img src="dv/map/unity-kill.jpg" alt=""></div><div class="row1"><span class="ic" style="background:#f1f2f5;"><img src="img/stack/unity.svg" alt=""></span><b>Unity</b></div><p>DEVIANT 에셋을 게임에 넣어 보며 수정</p></div>
+          <div><div class="th"><img src="nx/check-auto-mine.png" alt=""></div><div class="row1"><span class="ic" style="background:#f1f2f5;"><img src="img/stack/python.svg" alt=""></span><b>Python</b></div><p>한짝 의상이 제자리에 입혀졌는지 검사</p></div>
+          <div><div class="th"><img src="dv/map/craftux.jpg" alt=""></div><div class="row1"><span class="ic" style="background:#f1f2f5;"><img src="img/stack/claude.svg" alt=""></span><b style="font-size:.95cqw;">Claude Code</b></div><p>Codex와 함께 픽셀 작업실 제작</p></div>
+        </div>
+      </div>
+      <div>
+        <h3>ALSO USED · 써 본 기술</h3>
+        <dl class="stack">
+          <dt>언어</dt><dd><span><img src="img/stack/java.svg" alt="">Java</span><span><img src="img/stack/javascript.svg" alt="">JavaScript</span><span><svg viewBox="0 0 24 24" fill="none" stroke="#5b6070" stroke-width="2"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>SQL</span></dd>
+          <dt>웹</dt><dd><span><img src="img/stack/html5.svg" alt="">HTML</span><span><img src="img/stack/css.svg" alt="">CSS</span><span><img src="img/stack/vue.svg" alt="">Vue</span><span><img src="img/stack/springboot.svg" alt="">Spring Boot</span><span><img src="img/stack/mysql.svg" alt="">MySQL</span></dd>
+          <dt>협업</dt><dd><span><img src="img/stack/git.svg" alt="">Git</span><span><img src="img/stack/gitlab.svg" alt="">GitLab</span><span><img src="img/stack/figma.svg" alt="">Figma</span><span><img src="img/stack/jira.svg" alt="">Jira</span><span><img src="img/stack/notion.svg" alt="">Notion</span></dd>
+        </dl>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═════════ 01 DEVIANT ═════════ -->
+
+<section class="slide dvov" id="p-deviant" aria-label="DEVIANT 개요">
+  <div class="g3 shots3">
+    <div class="shot"><div class="screen"><span class="tag">실제 플레이</span><video src="dv/highlight.mp4" poster="dv/highlight-poster.png" muted loop playsinline preload="metadata"></video></div></div>
+    <div class="shot"><div class="screen"><span class="tag">처음 마을</span><img class="px" src="dv/well-sketch.webp" alt="연필 스케치만 남은 마을" style="object-position:center 80%;"></div></div>
+    <div class="shot"><div class="screen"><span class="tag">판을 깨고 돌아오면</span><img class="px" src="dv/well-color.webp" alt="색이 돌아온 마을" style="object-position:center 80%;"></div></div>
+  </div>
+  <p class="cap" style="text-align:right;">같은 우물 자리. 판을 깰수록 스케치였던 마을에 색이 돌아옵니다.</p>
+  <div class="ov">
+    <div class="ov-l">
+      <img class="logo" src="dv/logo-new.png" alt="DEVIANT 로고">
+      <h2>잉크 스케치 세계의 <em>2D 액션 로그라이트</em></h2>
+      <dl class="facts">
+        <dt>기간</dt><dd>2026.10 ~ 진행 중 (이 포트폴리오는 SSAFY 판 기준)</dd>
+        <dt>팀</dt><dd>6인</dd>
+        <dt>역할</dt><dd><strong>팀장, 아트, 전투와 UI 기획 검수</strong></dd>
+        <dt>기술</dt><dd>Unity (C#), HTML/JS 시험판, 생성 AI 이미지와 모션, 픽셀 작업실, GitLab</dd>
+      </dl>
+    </div>
+    <div class="ov-r">
+      <div><b>연필 스케치만 남은 세계</b><p>색이 지워진 마을을 잉크로 헤쳐 나가며 되찾습니다.</p></div>
+      <div><b>무기 두 자루를 바꿔 들며 싸우기</b><p>가까운 적엔 검, 뭉친 적엔 폭탄으로 바꿔 씁니다.</p><span class="icons"><img src="dv/wp/sword.png" alt="검"><img src="dv/wp/bomb.png" alt="폭탄"><img src="dv/wp/hammer.png" alt="망치"><img src="dv/wp/rapier.png" alt="레이피어"><img src="dv/wp/whip.png" alt="채찍"><img src="dv/wp/launcher.png" alt="발사기"><img src="dv/wp/shield.png" alt="방패"></span></div>
+      <div><b>무기에 잉크를 끼워 조합 만들기</b><p>빨강은 느리게, 초록은 회복, 보라는 기절. 판마다 다른 무기가 됩니다.</p><span class="icons ink"><img class="px" src="dv/ink/red_basic_attack_basic_attack_damage_increase_slow.png" alt="빨강 잉크"><img class="px" src="dv/ink/green_basic_attack_heal.png" alt="초록 잉크"><img class="px" src="dv/ink/purple_basic_attack_stun.png" alt="보라 잉크"><img class="px" src="dv/ink/yellow_basic_attack_movement_speed_increase.png" alt="노랑 잉크"><img class="px" src="dv/ink/blue_skill_attack_cooldown_reduction_slow.png" alt="파랑 잉크"></span></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" aria-label="DEVIANT 한 판의 흐름">
+  <div class="kicker"><b>01 DEVIANT</b> 한 판의 흐름</div>
+  <h2><em>한 판의 흐름</em></h2>
+  <div class="flow">
+    <div><span class="n">01</span><div class="pic"><img class="px" src="dv/map/unity-village-desk-well-sketch.png" alt="" style="max-height:4.6cqw;"></div><b>마을에서 출발</b><p>맨손으로 시작</p></div>
+    <div><span class="n">02</span><div class="pic"><img src="dv/wp/sword.png" alt="" class="s"><img src="dv/wp/hammer.png" alt="" class="s"><img src="dv/wp/rapier.png" alt="" class="s"></div><b>무기 고르기</b><p>적을 잡으면 무기 3개 중 하나</p></div>
+    <div><span class="n">03</span><div class="pic"><img class="px s" src="dv/ink/red_basic_attack_basic_attack_damage_increase_slow.png" alt=""><img class="px s" src="dv/ink/green_basic_attack_heal.png" alt=""><img class="px s" src="dv/ink/yellow_basic_attack_movement_speed_increase.png" alt=""></div><b>잉크 고르기</b><p>다음 보상은 잉크 3개 중 하나</p></div>
+    <div><span class="n">04</span><div class="pic"><img src="dv/wp/sword.png" alt="" class="s"><span style="font-weight:900; color:var(--ink-soft);">+</span><img class="px s" src="dv/ink/red_basic_attack_basic_attack_damage_increase_slow.png" alt=""></div><b>무기에 끼우기</b><p>고른 잉크로 공격이 바뀜</p></div>
+    <div><span class="n">05</span><div class="pic"><img src="dv/boss-30u.png" alt="" style="max-height:4.2cqw; border-radius:3px;"></div><b>챕터 보스</b><p>챕터 끝의 보스방</p></div>
+    <div><span class="n">06</span><div class="pic"><img class="px" src="dv/map/unity-village-desk-well-color.png" alt="" style="max-height:4.6cqw;"></div><b>마을로 돌아오기</b><p>공방에서 능력을 열면 다음 판에도 남음</p></div>
+  </div>
+  <div class="row" style="margin-top:1.8cqw;">
+    <div class="col" style="flex:1.25;">
+      <div class="screen"><span class="tag">실제 전투</span><img src="dv/live-weapon-switch-loop.png" alt="검과 폭탄을 번갈아 쓰는 실제 전투 화면" style="aspect-ratio:2.2/1; object-position:center 70%;"></div>
+      <p class="cap"><b>두 무기 전환</b> 검으로 붙어 싸우다 적이 모이면 폭탄으로 바꿔 범위 공격</p>
+    </div>
+    <div class="col" style="flex:.75; justify-content:center;">
+      <div class="note">
+        <b>로그라이트 + 조합</b>
+        <p>데드셀, 스컬처럼 죽으면 처음부터 다시 하고 판마다 보상이 달라집니다. 여기에 무기와 잉크 조합을 얹어서, 같은 챕터도 손에 든 조합에 따라 다르게 싸우게 했습니다.</p>
+      </div>
+      <p class="cap" style="margin-top:1.2cqw;">팀장으로서 아트, 전투 HUD, 제작 흐름 개선, 편집 도구를 맡았습니다.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide dvmap" aria-label="DEVIANT 구성도">
+  <div class="kicker"><b>01 DEVIANT</b> 구성도</div>
+  <h2>6인이 개발한 게임, <em>내 역할</em></h2>
+  <p class="lg"><span class="me">서가은</span><span class="bo">함께</span><span class="tm">팀원</span> 6인 팀. 커밋 2,749개와 문서를 바탕으로 정리했습니다.</p>
+  <div class="cmap"><div class="cc"><h3>아트</h3><div class="cimg"><img src="dv/map/bosses-z.jpg" alt="2챕터 보스 남매"></div><div class="cb me"><span>주인공 원화와 모션</span><i>서가은</i></div><div class="cb me"><span>몬스터와 보스 그림</span><i>서가은</i></div><div class="cb me"><span>마을, 배경, 지형</span><i>서가은</i></div><div class="cb me"><span>무기, 스킬, 지도 아이콘</span><i>서가은</i></div></div><div class="cc"><h3>UI</h3><div class="cimg"><img src="dv/map/bag-z.jpg" alt="가방 화면"></div><div class="cb tm"><span>UI 화면 구현</span><i>UI 담당</i></div><div class="cb bo"><span>HUD, 지도, 메뉴</span><i>UI 담당·서가은</i></div><div class="cb me"><span>UI 그림, 픽셀 통일</span><i>서가은</i></div><div class="cb me"><span>제작 흐름 개선 (14→8번)</span><i>서가은</i></div></div><div class="cc"><h3>전투와 연출</h3><div class="cimg"><img class="px" src="dv/map/combat-z.jpg" alt="회전 베기"></div><div class="cb bo"><span>게임 구조 기획</span><i>팀 함께</i></div><div class="cb tm"><span>전투 시스템 코드</span><i>인프라 담당</i></div><div class="cb me"><span>전투 손맛, 이펙트</span><i>서가은</i></div><div class="cb me"><span>컷씬 연출</span><i>서가은</i></div></div><div class="cc"><h3>맵과 밸런스</h3><div class="cimg"><img class="px" src="dv/map/chapter-z.jpg" alt="2챕터 수로"></div><div class="cb tm"><span>맵 설계, 몬스터 배치</span><i>맵 담당</i></div><div class="cb tm"><span>밸런싱, 재화 설계</span><i>밸런스 담당</i></div><div class="cb tm"><span>영구 성장, 저장</span><i>밸런스·인프라</i></div><div class="cb tm"><span>사운드</span><i>QA·사운드 담당</i></div></div><div class="cc"><h3>운영과 품질</h3><div class="cimg"><img src="dv/map/tool-z.jpg" alt="UI 배치 편집기"></div><div class="cb tm"><span>플레이 기록 서버 (Go)</span><i>인프라 담당</i></div><div class="cb tm"><span>빌드, 배포, GitLab</span><i>인프라 담당</i></div><div class="cb tm"><span>QA, 테스트</span><i>QA·사운드 담당</i></div><div class="cb me"><span>팀장, 픽셀 작업실</span><i>서가은</i></div></div></div>
+</section>
+<section class="slide cap-slide" aria-label="DEVIANT 아트 역량">
+  <div class="kicker"><b>01 DEVIANT</b> 맡은 부분 1 · 2</div>
+  <div class="ar2">
+    <div class="ar">
+      <div class="ar-h"><span class="no">01</span><h3>아트</h3><small>원화, 몬스터, 배경, 아이콘</small></div>
+      <b class="ar-t">색을 잃은 마을은 <span class="mono">단색</span>, 되찾은 마을은 <span class="rainbow"><span class="rb-t">컬러</span></span></b>
+      <p class="ar-p">세계의 기록이 지워지면 색도 사라진다는 설정에 맞춰, 마을을 연필 스케치 같은 단색으로 그림. 스테이지를 깰 때마다 <strong>같은 건물에 색이 돌아오도록</strong> 구조물마다 단색판과 컬러판을 따로 그림</p>
+      <div class="ar-v">
+        <div class="screen"><span class="tag">단색 마을</span><img class="px" src="dv/cap/village-sketch.jpg" alt="스케치만 남은 마을"></div>
+        <div class="screen vwipe"><span class="tag">컬러 마을</span><img class="px" src="dv/cap/village-bright.jpg" alt="색이 돌아온 같은 마을"></div>
+      </div>
+      <div class="ar-sub">캐릭터 동작 만드는 법 <small>2챕터 보스 Rose</small></div>
+      <div class="ar-r" style="height:auto;margin-top:-.2cqw;"><div class="st5">
+        <div><div class="pv"><img class="px" src="dv/cap/rose-design.png" alt="확정 디자인"></div><span>1 디자인 확정</span></div><i>›</i>
+        <div><div class="pv code"><code>Use the supplied image as the exact first frame. Do not redesign it.<br>KEEP THE MASK<br>1. AIM 2. SHOT …</code></div><span>2 Claude로 프롬프트</span></div><i>›</i>
+        <div><div class="pv"><img src="dv/cap/rose-aether-crop.jpg" alt="AI 동작 생성 시트"></div><span>3 AI로 동작 생성</span></div><i>›</i>
+        <div><div class="pv"><img src="dv/cap/rose-raw-zoom.png" alt="생성 원본 프레임"></div><span>4 쓸 프레임 고르기</span></div><i>›</i>
+        <div class="me"><div class="pv"><img class="px" src="dv/cap/rose-final-zoom.png" alt="보정한 프레임"></div><span>5 배경, 색, 발 위치 보정</span></div>
+      </div></div>
+      <div class="contrib"><b>NC에서</b><p>세계관에 맞는 그림 기준을 세우고, 외부 작업물도 그 기준대로 맞춰 받을 수 있습니다.</p></div>
+    </div>
+    <div class="ar">
+      <div class="ar-h"><span class="no">02</span><h3>UI</h3><small>HUD 그림, 아이콘</small></div>
+      <b class="ar-t">HUD도 <span class="sk">배경 그림체</span>에 맞춰</b>
+      <p class="ar-p">HUD도 배경과 같은 손그림 느낌으로 그림. 체력바와 보스 체력바는 <strong>짙은 판에 밝은 테두리</strong>, 무기 칸은 둥근 칸 둘레에 내구도 게이지를 두름. 무기와 강화 아이템 아이콘도 같은 선 굵기와 색으로 맞춤</p>
+      <div class="ar-v">
+        <div class="screen wide"><span class="tag">전투 화면</span><img src="dv/hud-d1.png" alt="DEVIANT 전투 화면과 HUD"></div>
+      </div>
+      <div class="ar-r" style="height:auto;"><div class="icr sm"><div><span>무기</span><p><img src="dv/wp/sword.png" alt=""><img src="dv/wp/hammer.png" alt=""><img src="dv/wp/rapier.png" alt=""><img src="dv/wp/whip.png" alt=""><img src="dv/wp/shield.png" alt=""><img src="dv/wp/launcher.png" alt=""><img src="dv/wp/bomb.png" alt=""></p></div><div><span>강화</span><p><img class="px" src="dv/ink/red_basic_attack_basic_attack_damage_increase_slow.png" alt=""><img class="px" src="dv/ink/green_basic_attack_heal.png" alt=""><img class="px" src="dv/ink/purple_basic_attack_stun.png" alt=""><img class="px" src="dv/ink/yellow_basic_attack_movement_speed_increase.png" alt=""><img class="px" src="dv/ink/blue_skill_attack_cooldown_reduction_slow.png" alt=""></p></div></div></div>
+      
+      <div class="contrib"><b>NC에서</b><p>UI가 게임 분위기와 어울리는지, 전투 중에도 잘 보이는지 챙길 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+<section class="slide cap-slide" aria-label="DEVIANT 협업 역량">
+  <div class="kicker"><b>01 DEVIANT</b> 맡은 부분 3 · 4</div>
+  <div class="ar2">
+    <div class="ar">
+      <div class="ar-h"><span class="no">03</span><h3>전투와 연출</h3><small>전투 손맛, 이펙트</small></div>
+      <b class="ar-t"><span class="cool">"시원시원한 액션"</span> 손맛 잡기</b>
+      <p class="ar-p">처음엔 흰 효과가 밝은 배경에 묻히고, 맞은 적도 8px만 밀려 전투가 밋밋했음. 타격감을 혼자 공부하며 <strong>HTML 시험판에서 효과를 하나씩 켜고 꺼 보며</strong> 맞추고 팀에 먼저 보여 줌. Unity로 옮기자 손맛이 사라져 같은 상태를 HTML에 재현했고, 공격 동작 재생 시간표가 원인인 걸 찾아 고침</p>
+      <div class="ar-v short">
+        <div class="screen"><span class="tag">HTML 손맛 시험판</span><img src="dv/tools/feel.jpg" alt="HTML 손맛 시험판"></div>
+        <div class="screen"><span class="tag">Unity 회전 베기</span><img src="dv/hit-spin.png" alt="Unity 회전 베기"></div>
+      </div>
+      <div class="ar-sub">손맛을 위해 넣은 효과</div>
+      <div class="fx2"><div><span>때리는 순간</span><p><i>타격 멈춤</i><i>화면 흔들림</i><i>칼끝 도트 잔상</i><i>치명타 고리</i></p></div><div><span>맞은 적</span><p><i>밀림 8px → 16~56px</i><i>띄우고 젖히기</i><i>처치 날림</i></p></div><div><span>내 캐릭터</span><p><i>따라붙기</i><i>공격 시간 단축</i><i>피격 외곽빛</i></p></div></div>
+      <p class="note-s">코드는 AI가 짰고, 피격 이펙트는 팀원 이펙트와 같이 씀</p>
+      <div class="contrib"><b>NC에서</b><p>직접 플레이하며 움직임과 이펙트의 타격감을 맞출 수 있습니다.</p></div>
+    </div>
+    <div class="ar">
+      <div class="ar-h"><span class="no">04</span><h3>운영과 품질</h3><small>팀장, 일정 관리</small></div>
+      <b class="ar-t">Jira로 6명 일정을 <span class="wkc">주 단위</span>로</b>
+      <p class="ar-p">6명의 진행을 기억에만 맡기지 않으려고 Jira 스프린트를 주 단위로 돌림. 담당별 업무는 직접 정하고, <strong>커밋으로 확인한 것만</strong> 완료 처리함. UI 적용이 늦어지자 배포 계획을 바로 바꿔 컨설턴트와 공유했고, 월요일 SSAFY 교육생 대상 배포는 지킴</p>
+      <div class="wk">
+        <div><b>월</b><p>스프린트 시작<br><strong>담당별 업무를 직접 정함</strong></p></div>
+        <div class="me"><b>평일 매일</b><p>AI가 커밋을 보고 하루 세 번<br>"이거 끝났나요?" 질문<br><strong>내가 확인한 것만 완료</strong></p></div>
+        <div><b>금 18:00</b><p><strong>스프린트 마감</strong></p></div>
+      </div>
+      <p class="note-s">Jira 기록: 4~6차 스프린트를 직접 운영, 4차는 업무 23건, 6차는 11/19에 모두 완료</p>
+      <div class="ar-sub">팀이 같이 쓴 픽셀 작업실 <small>직접 만든 편집기</small></div>
+      <p class="ar-p sm">프로젝트 기간이 짧아, 필요한 기능만 넣은 <strong>우리 팀 전용 포토샵</strong>을 직접 만듦. 편집기와 시험판 45개를 팀원들과 같이 쓰며, Unity에 넣기 전에 바꿔 보고 골라 방향을 빨리 정함</p>
+      <div class="tl3">
+        <div class="screen"><span class="tag">아이콘</span><img src="dv/tools/icon-editor.jpg" alt="아이콘 편집기"></div>
+        <div class="screen"><span class="tag">HUD</span><img src="dv/tools/hud-editor.jpg" alt="HUD 편집기"></div>
+        <div class="screen"><span class="tag">지도</span><img src="dv/tools/map-editor.jpg" alt="지도 편집기"></div>
+      </div>
+      <div class="contrib"><b>NC에서</b><p>여러 작업자의 일정을 매일 챙기고, 팀이 같이 쓸 작업 도구를 만들 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+<!-- ═════════ 02 한짝 ═════════ -->
+
+<section class="slide pcover t-hj" id="p-hanjjak" aria-label="한짝 표지">
+  <div class="left">
+    <img class="logo px" src="img/logo.png" alt="한짝 로고" style="width:17cqw;">
+    <h2 style="font-size:2.3cqw;">바탕화면에 띄워 두는<br><em>방치형 웹 게임</em></h2>
+    <dl class="facts">
+      <dt>기간</dt><dd>2026.08.18 ~ 09.28 (6주), SSAFY 특화 프로젝트</dd>
+      <dt>팀</dt><dd>6인, 실서비스 운영</dd>
+      <dt>개요</dt><dd>자동 전투로 모은 재료를 유저끼리 거래하며 캐릭터를 키우는 게임</dd>
+      <dt>역할</dt><dd><strong>팀장, 아트, 장비·의상 같은 메뉴 화면, 의상 기획과 제작</strong></dd>
+      <dt>기술</dt><dd>내 작업: 생성 AI (gpt-image), Python 합성과 검수 스크립트, Figma<br>팀: React, TypeScript, Spring Boot (Kotlin), PostgreSQL</dd>
+      <dt>수상</dt><dd><strong>우수상</strong></dd>
+    </dl>
+  </div>
+  <div class="right">
+    <div class="screen"><span class="tag">실제 플레이</span><video src="media/battle-sushi.webm" poster="media/battle-sushi-poster.jpg" muted loop playsinline preload="metadata"></video></div>
+    <div class="stats">
+      <div class="stat"><b>477</b><span>가입 계정</span></div>
+      <div class="stat"><b>62명</b><span>최대 동시 접속</span></div>
+      <div class="stat"><b>7,277h</b><span>누적 플레이</span></div>
+      <div class="stat"><b>1,800장</b><span>몬스터 동작 그림</span></div>
+    </div>
+    <p class="stats-note">앞의 셋은 팀 지표(최종 발표 기준), 마지막은 제 작업량입니다.</p>
+  </div>
+</section>
+
+<section class="slide t-hj" aria-label="한짝 이 게임은">
+  <div class="kicker"><b>02 한짝</b> 어떤 게임인가</div>
+  <h2>한짝은 <em>이런 게임입니다</em></h2>
+  <div class="row">
+    <div class="col" style="flex:1.15; gap:1cqw;">
+      <div class="shot"><div class="screen"><span class="tag">자동 전투</span><img src="media/battle.jpg" alt="한짝 자동 전투 화면"></div></div>
+      <div class="g2">
+        <div class="shot"><div class="screen"><img src="media/market.jpg" alt="거래소 화면"></div><p class="cap"><b>거래소</b> 유저끼리 재료를 사고팖</p></div>
+        <div class="shot"><div class="screen"><img src="media/wardrobe.jpg" alt="의상 화면"></div><p class="cap"><b>의상</b> 부위별로 골라 입기</p></div>
+      </div>
+    </div>
+    <div class="col" style="flex:1;">
+      <div class="about">
+        <div><b>바탕화면에 띄워 두는 펫</b><p>작은 창을 바탕화면 구석에 띄워 두면 젓가락 캐릭터가 스테이지를 돌며 혼자 싸웁니다. 다른 일을 하면서 켜 두는 게임입니다.</p></div>
+        <div><b>거래소가 중심인 경제</b><p>전투로 모은 재료는 거래소에서 다른 유저와 사고팝니다. 처음 고른 생산 전문 재료가 많이 나오니, 남는 재료는 팔고 부족한 재료는 사서 장비를 만듭니다.</p></div>
+        <div><b>실패 없는 성장과 꾸미기</b><p>강화는 재료와 골드만 있으면 반드시 성공합니다. 챕터마다 스시 가게, 패스트푸드점 같은 음식 테마 무대가 열리고, 뽑기로 모은 의상으로 젓가락을 꾸밉니다.</p></div>
+      </div>
+      <div class="contrib" style="margin-top:1.6cqw;"><b>내 역할</b><p>팀장으로서 게임 그림, 장비·의상 같은 메뉴 화면, 의상을 많이 빠르게 만드는 제작 방식을 맡았습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide dvmap t-hj" aria-label="한짝 구성도">
+  <div class="kicker"><b>02 한짝</b> 구성도</div>
+  <h2>6인이 개발한 게임, <em>내 역할</em></h2>
+  <p class="lg"><span class="me">서가은</span><span class="tm">팀원</span> 6인 팀. 커밋 2,099개를 바탕으로 정리했습니다.</p>
+  <div class="cmap"><div class="cc"><h3>아트</h3><div class="cimg"><img src="hj/map/art.jpg" alt=""></div><div class="cb me"><span>캐릭터와 의상 28세트</span><i>서가은</i></div><div class="cb me"><span>스테이지 배경</span><i>서가은</i></div><div class="cb me"><span>의상 자동 생성 방식</span><i>서가은</i></div><div class="cb me"><span>몬스터 동작 그림 1,800장</span><i>서가은</i></div></div><div class="cc"><h3>UI</h3><div class="cimg"><img src="hj/map/ui.jpg" alt=""></div><div class="cb tm"><span>메인 전투 화면</span><i>UI 담당</i></div><div class="cb me"><span>장비·의상 메뉴 화면</span><i>서가은</i></div><div class="cb me"><span>UI 디자인 규칙</span><i>서가은</i></div><div class="cb tm"><span>채팅</span><i>UI 담당</i></div></div><div class="cc"><h3>게임 시스템</h3><div class="cimg"><img src="hj/map/battle.jpg" alt=""></div><div class="cb tm"><span>전투, 스테이지</span><i>밸런스·거래소</i></div><div class="cb tm"><span>보석 던전, 랭킹</span><i>콘텐츠 담당</i></div><div class="cb tm"><span>우편, 이벤트</span><i>콘텐츠 담당</i></div><div class="cb me"><span>의상 뽑기, 콘테스트</span><i>서가은</i></div></div><div class="cc"><h3>경제와 밸런스</h3><div class="cimg"><img src="hj/map/market.jpg" alt=""></div><div class="cb tm"><span>거래소</span><i>거래소 담당</i></div><div class="cb tm"><span>밸런싱, 콘텐츠 수치</span><i>밸런스 담당</i></div></div><div class="cc"><h3>서버와 운영</h3><div class="cimg cnum"><small style="font-size:.85cqw;color:var(--muted);">팀 운영 지표 (최종 발표 기준)</small><div><b>477</b><span>가입 계정</span></div><div><b>62명</b><span>최대 동시 접속</span></div><div><b>7,277h</b><span>누적 플레이</span></div></div><div class="cb tm"><span>인프라, 배포 (k8s)</span><i>인프라 담당</i></div><div class="cb tm"><span>계정, 관리자</span><i>인프라 담당</i></div><div class="cb tm"><span>릴리스, QA</span><i>콘텐츠 담당</i></div><div class="cb me"><span>팀장, 일정</span><i>서가은</i></div></div></div>
+</section>
+<section class="slide t-hj cap-slide" aria-label="한짝 맡은 부분 1·2">
+  <div class="kicker"><b>02 한짝</b> 맡은 부분 1 · 2</div>
+  <div class="ar2">
+    <div class="ar">
+      <div class="ar-h"><span class="no">01</span><h3>아트</h3><small>캐릭터, 의상, 몬스터</small></div>
+      <b class="ar-t">의상 <span class="bn">28</span>세트와 몬스터 <span class="bn">90</span>종</b>
+      <p class="ar-p">유저가 취향대로 골라 입을 수 있게 구미호, 도깨비, 요리사처럼 콘셉트가 다른 의상 28세트를 기획하고 그림. 몬스터 90종은 챕터마다 음식 테마에 맞춰 디자인함</p>
+      <div class="hset"><span class="go">제작 방식</span><img src="img/set-fox.png" alt=""><img src="img/set-dokkaebi.png" alt=""><img src="img/set-serpent.png" alt=""><img src="img/set-magic-girl.png" alt=""><img src="img/set-wizard.png" alt=""><img src="img/set-knight.png" alt=""><img src="img/set-angel.png" alt=""><img src="img/set-turtle.png" alt=""><img src="img/set-chef.png" alt=""><img src="img/set-sushi.png" alt=""></div>
+      <div class="ar-sub">몬스터 <small>90종 중 일부, 챕터마다 음식 테마</small></div>
+      <div class="hmon2"><img src="hj/monsters-10.png" alt="한짝 몬스터 10종"></div>
+      <div class="contrib"><b>NC에서</b><p>세계관에 맞는 의상과 몬스터를 많이, 한 그림체로 그려 낼 수 있습니다.</p></div>
+    </div>
+    <div class="ar">
+      <div class="ar-h"><span class="no">02</span><h3>의상 자동화 파이프라인</h3><small>AI와 사람이 나눠 맡기</small></div>
+      <b class="ar-t">의상을 <span class="pl">AI</span>가 입히고 <span class="pl ol">사람</span>이 확인하는 방법</b>
+      <p class="ar-p">세트마다 사람이 동작 하나하나에 의상을 입히던 같은 작업을 <strong>AI 파이프라인으로 바꿔 제작 시간을 줄임</strong>. 단계마다 사람이 확인하고 승인해야 다음으로 넘어가게 해, AI가 모든 것을 혼자 정하지 않도록 함</p>
+      <div class="st5 s4">
+        <div><div class="pv dk"><img class="px" src="hj/pipe/step1.png" alt="야구 선수 장비 디자인"></div><span>1 AI 초안 고르기</span></div><i>›</i>
+        <div><div class="pv dk"><img class="px" src="hj/pipe/step2.png" alt="부위별로 나눈 그림"></div><span>2 부위별로 나누기</span></div><i>›</i>
+        <div class="me"><div class="pv"><img class="px" src="hj/pipe/step3.png" alt="직접 잡은 위치"></div><span>3 위치 잡기 · 사람</span></div><i>›</i>
+        <div><div class="pv dk"><img class="px" src="hj/pipe/step4.png" alt="동작에 입힌 결과"></div><span>4 동작마다 자동으로</span></div>
+      </div>
+      <div class="s5go"><i>›</i></div>
+      <div class="s5"><div class="trio">
+        <div><img src="hj/pipe/strike-auto.png" alt=""><span>자동 (규칙 전)</span></div>
+        <div><img src="hj/pipe/strike-learned.png" alt=""><span>자동 (규칙 후)</span></div>
+        <div class="me"><img src="hj/pipe/strike-mine.png" alt=""><span>직접 고친 결과</span></div>
+      </div><span class="s5l">5 마무리 · 사람 <small>새 세트(마법소녀)에 적용해 어긋난 곳만 손봄</small></span></div>
+      <p class="note-s">자동으로 입힌 것과 사람이 고친 것 765개를 비교해, 자동이 자주 틀리는 곳 2가지를 규칙으로 고침(신발 방향, 뒤쪽 팔의 소매). 그 결과 마법소녀 세트는 부위 <span class="cnt">117</span>개 중 <span class="cnt">20</span>개가 사람 손 없이 바로잡혔고, 이 방식으로 의상 <span class="cnt">190</span>종을 만듦</p>
+      <a class="demo" href="https://seogaeun03.github.io/hanjjak-pipeline/"><b>▶ 파이프라인 데모</b> seogaeun03.github.io/hanjjak-pipeline</a>
+      <div class="contrib"><b>NC에서</b><p>반복 작업은 자동으로 돌리고, 사람은 품질 확인에 집중하게 만들 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+<section class="slide t-hj cap-slide" aria-label="한짝 맡은 부분 3·4">
+  <div class="kicker"><b>02 한짝</b> 맡은 부분 3 · 4</div>
+  <div class="ar2">
+    <div class="ar">
+      <div class="ar-h"><span class="no">03</span><h3>UI</h3><small>메뉴 화면, UI 규칙</small></div>
+      <b class="ar-t">모든 창을 <span class="rbtn">같은 부품</span>으로</b>
+      <p class="ar-p">메뉴 화면 20개를 맡아, 종이 틀과 버튼, 아이콘을 먼저 정한 뒤 모든 창에 같은 부품을 씀. 그래서 <strong>어느 창을 열어도 눌러야 할 버튼은 늘 빨간색</strong></p>
+      <div class="kit">
+        <div class="kc kp"><img src="hj/ui/paper.png" alt="종이 창"><span>창 바탕</span></div>
+        <div class="kc kb"><div><img src="hj/ui/btn-main.png" alt="메인 버튼"><em>메인</em></div><div><img src="hj/ui/btn-sub.png" alt="보조 버튼"><em>보조</em></div><span>버튼</span></div>
+        <div class="kc ki"><div><img src="hj/ui/ic-dungeon.png" alt=""><img src="hj/ui/ic-mail.png" alt=""><img src="hj/ui/ic-market.png" alt=""><img src="hj/ui/ic-rice.png" alt=""><img src="hj/ui/ic-helmet.png" alt=""></div><img class="hp" src="hj/ui/hp.png" alt="체력 바"><span>아이콘, 체력 바</span></div>
+      </div>
+      <div class="ssub">이 부품으로 만든 실제 화면</div>
+      <div class="g3 shots">
+        <div class="screen"><img src="media/dungeon.jpg" alt="보석 던전"></div>
+        <div class="screen"><img src="media/chapters.jpg" alt="챕터 선택"></div>
+        <div class="screen"><img src="media/ranking.jpg" alt="랭킹"></div>
+        <div class="screen"><img src="media/equipment.jpg" alt="장비"></div>
+        <div class="screen"><img src="media/character.jpg" alt="능력치"></div>
+        <div class="screen"><img src="media/gem.jpg" alt="보석"></div>
+      </div>
+      <div class="contrib"><b>NC에서</b><p>화면이 많아도 한 게임처럼 보이도록 UI를 맞출 수 있습니다.</p></div>
+    </div>
+    <div class="ar">
+      <div class="ar-h"><span class="no">04</span><h3>의상 기능 기획</h3><small>직접 제안</small></div>
+      <b class="ar-t"><span class="mk">섞어 입고</span>, <span class="mk">뽑아서 모으는</span> 의상</b>
+      <p class="ar-p" style="min-height:0;">의상 기능을 먼저 제안해 맡았고, <strong>입는 방식부터 얻는 방식까지</strong> 정함</p>
+      <div class="wdg">
+        <div class="screen big"><img src="media/wardrobe.jpg" alt="의상 화면"></div>
+        <div class="sm2"><div class="screen"><img src="media/gacha.jpg" alt="의상 뽑기 화면"></div><div class="screen"><img src="media/gacha-result.jpg" alt="의상 10회 뽑기 결과"></div></div>
+      </div>
+      <div class="steps hst wds">
+        <div class="st k"><span>입기</span><p>머리부터 무기까지 <strong>부위마다 따로</strong> 갈아입게 해, 세트가 달라도 섞어 입을 수 있음</p></div>
+        <div class="st k"><span>모으기</span><p>의상은 <strong>뽑기</strong>로 얻고, 뽑은 횟수가 쌓이면 원하는 의상을 하나 골라 받음</p></div>
+        <div class="st k"><span>참여</span><p><strong>의상 콘테스트</strong>를 열고, 뽑힌 유저 디자인을 실제 의상으로 그려 출시함</p></div>
+      </div>
+      <div class="ctst"><div><img src="hj/sets/contest-cardboard.png" alt=""><img src="hj/sets/forest-spirit.png" alt=""><img src="hj/sets/grim-reaper.png" alt=""><img src="hj/sets/lightning-laurel.png" alt=""><img src="hj/sets/royal-knight.png" alt=""><img src="hj/sets/snake-water-guardian.png" alt=""></div><span>콘테스트에서 뽑혀 출시된 유저 디자인 의상</span></div>
+      <div class="contrib"><b>NC에서</b><p>기획부터 그림까지 맡아, 유저가 계속 모으고 싶은 꾸미기 콘텐츠를 만들 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+<!-- ═════════ 03 AIVO ═════════ -->
+
+<section class="slide pcover t-aivo" id="p-aivo" aria-label="AIVO 표지">
+  <div class="left">
+    <img class="logo" src="img/aivo-logo.png" alt="AIVO 로고" style="width:13cqw;">
+    <h2 style="font-size:2.3cqw;">혼자 하는 연습에,<br><em>확신을 더하다</em></h2>
+    <dl class="facts">
+      <dt>기간</dt><dd>2026.07.06 ~ 08.10 (5주), SSAFY 공통 프로젝트 (웹디자인)</dd>
+      <dt>팀</dt><dd>6인</dd>
+      <dt>개요</dt><dd>발표와 면접을 촬영하면 음성, 몸짓, 내용을 분석해 고칠 순간을 영상과 리포트로 다시 보여 주는 AI 말하기 코치</dd>
+      <dt>역할</dt><dd><strong>서비스 기획과 디자인, 프론트엔드 전체 화면, 리포트 검수</strong></dd>
+      <dt>기술</dt><dd>내 작업: Vue 3, Pinia, JavaScript, MediaPipe<br>팀: Spring Boot, FastAPI, RabbitMQ</dd>
+      <dt>수상</dt><dd><strong>우수상</strong></dd>
+    </dl>
+  </div>
+  <div class="right">
+    <div class="fvs">
+      <div class="fv"><div class="screen"><img src="media/aivo-interview-practice.jpg" alt="면접 연습 화면" style="object-position:top left;"></div><div><span class="n">01 연습</span><b>질문을 받고 촬영</b><p>면접 질문이나 발표 자료를 띄워 두고 웹캠 앞에서 답함. 말 속도와 자막이 실시간으로 나옴</p></div></div>
+      <div class="fv"><div class="screen"><img src="media/aivo-presentation-report.jpg" alt="발표 리포트 화면" style="object-position:top left;"></div><div><span class="n">02 리포트</span><b>고칠 순간을 다시 보기</b><p>음성, 시선과 몸짓, 답변 내용을 나눠 점수를 매기고, 문제 구간을 누르면 영상의 그 장면으로 바로 넘어감</p></div></div>
+      <div class="fv"><div class="screen"><img src="media/aivo-growth.jpg" alt="학습 추이 화면" style="object-position:top left;"></div><div><span class="n">03 기록</span><b>연습이 쌓이는 걸 확인</b><p>기록을 폴더로 모아 두고, 회차마다 나아진 점과 남은 약점을 추이로 봄</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide dvmap t-aivo" aria-label="AIVO 구성도">
+  <div class="kicker"><b>03 AIVO</b> 구성도</div>
+  <h2>6인이 개발한 서비스, <em>내 역할</em></h2>
+  <p class="lg"><span class="me">서가은</span><span class="tm">팀원</span> 6인 팀. 커밋 551개를 바탕으로 정리했습니다.</p>
+  <div class="cmap c4"><div class="cc"><h3>기획과 화면</h3><div class="cimg"><img src="media/aivo-home-43.jpg" alt="AIVO 홈"></div><div class="cb me"><span>서비스·리포트 기획, 디자인</span><i>서가은</i></div><div class="cb me"><span>면접, 기록, 마이페이지 화면</span><i>서가은</i></div><div class="cb me"><span>홈, 발표 연습, 업로드 화면</span><i>서가은</i></div><div class="cb me"><span>면접, 폴더 API 연동</span><i>서가은</i></div></div><div class="cc"><h3>백엔드</h3><div class="cimg cnum"><small style="font-size:.85cqw;color:var(--muted);">팀 기술</small><div><b>Spring</b><span>회원, 연습, 리포트 API</span></div><div><b>S3</b><span>발표 자료 저장</span></div></div><div class="cb tm"><span>회원, 연습, 폴더 API</span><i>백엔드 담당</i></div><div class="cb tm"><span>발표 리포트, 자료 저장</span><i>백엔드 담당</i></div><div class="cb tm"><span>폴더 점수 추이</span><i>백엔드 담당</i></div></div><div class="cc"><h3>AI 분석</h3><div class="cimg"><img src="media/aivo-presentation-practice-43.jpg" alt="발표 연습 화면"></div><div class="cb tm"><span>음성, 몸짓 분석 서버</span><i>AI·인프라 담당</i></div><div class="cb tm"><span>시선, 발표 점수 계산</span><i>분석 담당</i></div><div class="cb tm"><span>워치 심박수 연동</span><i>AI·인프라 담당</i></div></div><div class="cc"><h3>검수와 운영</h3><div class="cimg cnum"><small style="font-size:.85cqw;color:var(--muted);">유저테스트 뒤 정리</small><div><b>5개</b><span>프론트 할 일</span></div><div><b>3개</b><span>백엔드에 요청한 API</span></div></div><div class="cb me"><span>유저테스트 결과 정리</span><i>서가은</i></div><div class="cb me"><span>리포트 숫자 검수</span><i>서가은</i></div><div class="cb tm"><span>배포, 실행 환경</span><i>AI·인프라 담당</i></div></div></div>
+</section>
+<section class="slide t-aivo cap-slide" aria-label="AIVO 맡은 부분 1·2">
+  <div class="kicker"><b>03 AIVO</b> 맡은 부분 1 · 2</div>
+  <div class="ar2" style="grid-template-columns:.72fr 1.28fr;">
+    <div class="ar">
+      <div class="ar-h"><span class="no">01</span><h3>서비스 기획</h3><small>아이디어, 화면 흐름</small></div>
+      <b class="ar-t">준비부터 기록까지 <span class="st4"><i>1</i><i>2</i><i>3</i><i>4</i></span> 4단계 흐름</b>
+      <p class="ar-p" style="min-height:0;"><strong>발표·면접 연습 코치 서비스를 제안</strong>하고, 내 자료를 넣는 준비 단계부터 기록까지 이어지는 흐름을 정함</p>
+      <div class="aflow v">
+        <div><i>1</i><b>준비</b><p><em class="tg">면접</em>자소서·포트폴리오와 지원 직무를 넣으면, 이를 바탕으로 예상 질문이 만들어짐<br><em class="tg">발표</em>발표 PPT를 올리면 슬라이드를 넘기며 연습할 수 있음</p></div>
+        <div><i>2</i><b>연습</b><p>웹캠 앞에서 답하며 촬영. 면접은 질문마다 따로 녹화하고, 발표는 시간을 재고 끝난 뒤 청중 질문을 받음</p></div>
+        <div><i>3</i><b>리포트</b><p>음성, 몸짓, 내용을 점수로 보고, 고칠 장면을 영상으로 다시 봄</p></div>
+        <div><i>4</i><b>기록</b><p>같은 주제의 연습을 폴더로 묶어 회차별 점수 변화를 봄</p></div>
+      </div>
+      <div class="contrib"><b>NC에서</b><p>아이디어를 실제 화면 순서로 옮길 수 있습니다.</p></div>
+    </div>
+    <div class="ar">
+      <div class="ar-h"><span class="no">02</span><h3>리포트 구성 기획</h3><small>무엇을 먼저 보여 줄지</small></div>
+      <b class="ar-t">리포트 내용의 <span class="mk">배치 순서</span>를 정함</b>
+      <p class="ar-p" style="min-height:0;">분석 결과가 많아서 <strong>점수 → 잘한 점·고칠 점 → 질문별 피드백 → 영상 다시 보기</strong> 순서로 배치함</p>
+      <div class="rp2">
+        <div class="rcol">
+          <div class="screen free rs"><img src="media/aivo-interview-report.jpg" alt="리포트 점수"><em>① 점수</em></div>
+          <div class="screen free rs"><img src="media/aivo-feedback-detail.jpg" alt="잘한 점과 개선할 점"><em>② 잘한 점·고칠 점</em></div>
+        </div>
+        <div class="rcol">
+          <div class="screen free rs"><img src="media/aivo-content-feedback.jpg" alt="질문별 내용 피드백"><em>③ 질문별 피드백</em></div>
+          <div class="screen free rs"><img src="media/aivo-replay.jpg" alt="영상 다시 보기"><em>④ 영상 다시 보기</em></div>
+          <div class="rnote">
+            <p><b>①</b> 총점과 음성·몸짓·내용 점수를 먼저 봄</p>
+            <p><b>②</b> 잘한 점과 고칠 점을 나눠 읽음</p>
+            <p><b>③</b> 답변 중 좋은 문장과 아쉬운 문장을 색으로 표시</p>
+            <p><b>④</b> 말한 내용과 영상이 같은 장면으로 이어짐</p>
+          </div>
+        </div>
+      </div>
+      <div class="contrib"><b>NC에서</b><p>게임 UI처럼 정보가 많은 화면도 먼저 볼 것부터 배치할 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+<section class="slide t-aivo cap-slide" aria-label="AIVO 맡은 부분 3·4">
+  <div class="kicker"><b>03 AIVO</b> 맡은 부분 3 · 4</div>
+  <div class="ar2">
+    <div class="ar">
+      <div class="ar-h"><span class="no">03</span><h3>디자인과 화면</h3><small>프론트엔드 전체</small></div>
+      <b class="ar-t">메인부터 기록까지 <span class="mk">모든 화면</span></b>
+      <div class="ag2 g6">
+        <div class="screen"><img src="media/aivo-home.jpg" alt="메인 화면"><em>메인</em></div>
+        <div class="screen"><img src="media/aivo-select.jpg" alt="연습 선택 화면"><em>연습 선택</em></div>
+        <div class="screen"><img src="media/aivo-interview-practice.jpg" alt="면접 연습 화면"><em>면접 연습</em></div>
+        <div class="screen"><img src="media/aivo-presentation-practice.jpg" alt="발표 연습 화면"><em>발표 연습</em></div>
+        <div class="screen"><img src="media/aivo-growth.jpg" alt="학습 추이 화면" style="object-position:top;"><em>학습 추이</em></div>
+        <div class="screen"><img src="media/aivo-faq.jpg" alt="FAQ 화면"><em>FAQ</em></div>
+      </div>
+      <div class="contrib"><b>NC에서</b><p>기획한 화면을 디자인하고 직접 구현할 수 있습니다.</p></div>
+    </div>
+    <div class="ar">
+      <div class="ar-h"><span class="no">04</span><h3>리포트 검수</h3><small>숫자 확인</small></div>
+      <b class="ar-t">화면에 나온 <span class="pen">숫자</span> 검수</b>
+      <p class="ar-p" style="min-height:0;"><strong>화면 숫자가 실제 값과 맞는지</strong> 직접 대조하고 고침</p>
+      <div class="screen free arep2"><img src="media/aivo-presentation-report.jpg" alt="발표 리포트"><em>검수한 리포트 화면</em></div>
+      <div class="chk">
+        <div class="cbx"><small>리포트 위쪽</small><b>시선 이탈 11회</b></div>
+        <div class="cne">≠</div>
+        <div class="cbx"><small>질문별 횟수를 더하면</small><b>10회</b></div>
+        <div class="cgo">→</div>
+        <div class="cbx ok"><small>같은 기준으로 맞춤</small><b>같은 숫자로 표시</b></div>
+      </div>
+      <div class="steps hst ags chk4">
+        <div class="st k"><span>숫자 맞추기</span><p>같은 값이 11회, 10회로 달라 <strong>한 기준으로 통일</strong></p></div>
+        <div class="st k"><span>실제 연결 확인</span><p>예시 값을 끄고 <strong>실제 서버 값이 뜨는지</strong> 하나씩 대조</p></div>
+        <div class="st k"><span>빠진 값 요청</span><p>서버가 안 준 값만 골라 <strong>백엔드에 요청</strong></p></div>
+        <div class="st k"><span>테스트 정리</span><p>유저테스트 결과를 <strong>화면 할 일 5개, 백엔드 요청 3개</strong>로 나눔</p></div>
+      </div>
+      <div class="contrib"><b>NC에서</b><p>외주 결과물도 요청서와 대조해 틀린 곳을 짚어 다시 요청할 수 있습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 마무리 -->
+<section class="slide closing" aria-label="마무리">
+  <div class="kicker" style="justify-content:center;"><b>THANK YOU</b></div>
+  <h2>봐 주셔서 감사합니다</h2>
+  <div class="cl3">
+    <div class="cp"><div class="screen"><img src="dv/title-new.jpg" alt="DEVIANT 타이틀 화면"></div><p><img class="lg" src="dv/logo-new-trim.png" alt="DEVIANT" style="height:2.5cqw;">2D 액션 로그라이트</p></div>
+    <div class="cp t-hj"><div class="screen"><img src="media/battle.jpg" alt="한짝"></div><p><img class="lg" src="img/hj-logo-trim.png" alt="한짝" style="height:3.6cqw;">방치형 웹 게임</p></div>
+    <div class="cp t-aivo"><div class="screen"><img src="media/aivo-home.jpg" alt="AIVO 메인" style="object-position:top left;"></div><p><img class="lg" src="img/aivo-logo-trim.png" alt="AIVO" style="height:1.9cqw;">AI 말하기 코치</p></div>
+  </div>
+  <div class="cl4">
+    <div><span>메일</span>seogu0307@gmail.com</div>
+    <div><span>포트폴리오</span>seogaeun03.github.io</div>
+    <div><span>GitHub</span>github.com/Seogaeun03</div>
+    <div><span>파이프라인 데모</span><a href="https://seogaeun03.github.io/hanjjak-pipeline/">seogaeun03.github.io/hanjjak-pipeline</a></div>
+  </div>
+</section>
+
+</main>
+<nav class="nav" id="nav" aria-label="장표 이동"></nav>
+<button class="fs-btn" id="fs" type="button">전체 화면 (F)</button>
+
+<script>
+(() => {
+  const slides = [...document.querySelectorAll('.slide')];
+  const nav = document.getElementById('nav');
+  slides.forEach((s, i) => { if (s.classList.contains('cover')) return; const n = document.createElement('span'); n.className = 'page-no'; n.textContent = String(i + 1).padStart(2, '0'); s.appendChild(n); });
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0;
+  slides.forEach((s, i) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', `${i + 1}장: ${s.getAttribute('aria-label')}`);
+    b.onclick = () => go(i);
+    nav.appendChild(b);
+  });
+  const go = i => { i = Math.max(0, Math.min(slides.length - 1, i)); slides[i].scrollIntoView({ block: 'center' }); };
+  const mark = i => { cur = i; [...nav.children].forEach((b, k) => b.setAttribute('aria-current', k === i)); };
+  mark(0);
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    const s = e.target;
+    if (e.isIntersecting && e.intersectionRatio > .55) mark(slides.indexOf(s));
+    s.querySelectorAll('video').forEach(v => {
+      if (e.isIntersecting && !reduce) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
+    });
+  }), { threshold: [0, .55] });
+  slides.forEach(s => io.observe(s));
+  addEventListener('keydown', e => {
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    if (e.key === 'Home') go(0);
+    if (e.key === 'End') go(slides.length - 1);
+  });
+})();
+
+(() => {
+  if (!matchMedia('screen').matches || navigator.webdriver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('fx');
+  document.querySelectorAll('.cover h1').forEach(h => {
+    const lines = h.innerHTML.split(/<br\s*\/?>/i).map(t => ({ em: /<em/.test(t), text: t.replace(/<[^>]+>/g, '') }));
+    h.innerHTML = lines.map(l => { const inner = `<span class="tyl"><span class="gh">${l.text}</span><span class="ty"></span></span>`; return l.em ? `<em>${inner}</em>` : inner; }).join('<br>');
+    const tys = [...h.querySelectorAll('.ty')];
+    const cur = document.createElement('span'); cur.className = 'tw-c';
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    h.closest('.slide').addEventListener('cover-in', async () => {
+      await wait(500);
+      for (let i = 0; i < lines.length; i++) {
+        const tn = document.createTextNode(''); tys[i].append(tn, cur);
+        for (const c of lines[i].text) { tn.data += c; await wait(c === ' ' ? 40 : 80); }
+        await wait(220);
+      }
+      await wait(900); cur.classList.add('off');
+    }, { once: true });
+  });
+  document.querySelectorAll('.vwipe').forEach(sc => { const b = document.querySelector('img[alt="스케치만 남은 마을"]').cloneNode(); b.className = 'px vw-base'; b.alt = ''; sc.insertBefore(b, sc.querySelector('img')); });
+  document.querySelectorAll('.hset img').forEach((im, i) => im.style.transitionDelay = (.5 + i * .12) + 's');
+  document.querySelectorAll('.st5, .s5 .trio').forEach(g => [...g.children].forEach((c, i) => c.style.transitionDelay = (g.matches('.trio') ? 2.6 : .5) + i * .3 + 's'));
+  document.querySelectorAll('.s5go').forEach(c => c.style.transitionDelay = '2.4s');
+  const SEL = '.kicker, h1, h2, .lg, .ar-h, .ar-t, .ar-p, .ar-sub, .screen, .cc, .cb, .aflow > *, .steps > *, .chk > *, .tl3, .contrib, .note-s, .rnote, .cp, .cl4 > *, .ov > *, .flow > *, .hello, .stat, .kn > div, .tline > *, .tool, p.cap';
+  const slides = [...document.querySelectorAll('.slide')];
+  slides.forEach(sl => {
+    let k = 0;
+    sl.querySelectorAll(SEL).forEach(el => {
+      if (el.parentElement.closest('.rv') || el.matches('.cover h1')) return;
+      el.classList.add('rv'); el.style.setProperty('--d', Math.min(k++ * 0.025, .5) + 's');
+    });
+  });
+  const nums = [];
+  slides.forEach(sl => sl.querySelectorAll('.bn, .cnum b, .stat b, .cnt').forEach(el => {
+    const m = el.textContent.match(/^([^0-9]*)([0-9][0-9,]*)(.*)$/);
+    if (!m || el.children.length) return;
+    nums.push({ el, sl, pre: m[1], n: +m[2].replace(/,/g, ''), comma: m[2].includes(','), post: m[3], done: false });
+  }));
+  const fmt = (v, c) => c ? v.toLocaleString('en-US') : String(v);
+  const count = o => {
+    if (o.done) return; o.done = true;
+    const t0 = performance.now(), dur = 1100;
+    const step = t => { const p = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - p, 3);
+      o.el.textContent = o.pre + fmt(Math.round(o.n * e), o.comma) + o.post; if (p < 1) requestAnimationFrame(step); };
+    o.el.textContent = o.pre + '0' + o.post; requestAnimationFrame(step);
+  };
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); e.target.dispatchEvent(new Event('cover-in'));
+    nums.filter(o => o.sl === e.target).forEach(o => setTimeout(() => count(o), 300));
+    io.unobserve(e.target);
+  }), { threshold: .35 });
+  slides.forEach(s => io.observe(s));
+})();
+
+(() => {
+  const btn = document.getElementById('fs');
+  const toggle = () => { if (!document.fullscreenElement) document.documentElement.requestFullscreen().catch(() => {}); else document.exitFullscreen(); };
+  btn.onclick = toggle;
+  let cur = 0;
+  const slides = [...document.querySelectorAll('.slide')];
+  addEventListener('scroll', () => { const m = innerHeight / 2; cur = slides.findIndex(s => { const r = s.getBoundingClientRect(); return r.top <= m && r.bottom >= m; }); }, { passive: true });
+  document.addEventListener('fullscreenchange', () => setTimeout(() => slides[Math.max(0, cur)].scrollIntoView({ block: 'center', behavior: 'instant' }), 60));
+  addEventListener('keydown', e => { if (e.key === 'f' || e.key === 'F') toggle(); });
+})();
+</script>
+</body>
+</html>
