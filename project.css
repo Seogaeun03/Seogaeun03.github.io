@@ -102,3 +102,23 @@ body { background-image: linear-gradient(rgba(11,11,10,.09) 2px, transparent 2px
 .txt p strong { background: linear-gradient(transparent 60%, rgba(247,195,76,.55) 60%); }
 /* 동그라미 → 픽셀 원 */
 .ptop .tabs a[aria-current="page"]::before, .about h2::before { border-radius: 0; clip-path: var(--dot); }
+
+/* 강조 효과 (fx.js): 화면에 들어오면 한 번 */
+.cnt { color: #02648C; font-weight: 900; font-variant-numeric: tabular-nums; }
+.vis .im.wipe { position: relative; display: block; }
+.vis .im.wipe img { max-height: none; width: 100%; }
+.vis .im.wipe img + img { position: absolute; inset: 0; height: 100%; object-fit: cover; }
+.fx .txt p strong { background-size: 0% 100%; background-repeat: no-repeat; transition: background-size .7s ease .35s;
+  background-image: linear-gradient(transparent 60%, rgba(235,165,22,.45) 60%); }
+.fx .in .txt p strong { background-size: 100% 100%; }
+.fx .vis .im.wipe img + img { clip-path: inset(0 100% 0 0); transition: clip-path 1.8s cubic-bezier(.5,0,.3,1) .5s; }
+.fx .in .vis .im.wipe img + img { clip-path: inset(0 0 0 0); }
+.fx .shelf img { opacity: 0; scale: .6; transition: opacity .3s ease, scale .45s cubic-bezier(.3,1.6,.5,1); }
+.fx .in .shelf img { opacity: 1; scale: 1; }
+.shelf.contest { display: flex; justify-content: space-around; align-items: end; }
+.shelf.contest img { height: 120px; width: auto; image-rendering: pixelated; }
+/* 흰 바탕 (2026-12-13) */
+:root { --paper: #fff; --sketch: #fff; }
+body { background-image: linear-gradient(rgba(11,11,10,.07) 2px, transparent 2px), linear-gradient(90deg, rgba(11,11,10,.07) 2px, transparent 2px); background-size: 48px 48px, 48px 48px; }
+.vis .im.light, .shelf, kbd { background: #f4f4f2 !important; }
+.about, .work { border-bottom-color: #e2e2de; }

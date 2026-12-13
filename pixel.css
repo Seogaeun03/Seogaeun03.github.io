@@ -38,3 +38,8 @@ body, .wall { background-color: var(--sketch); }
 .task .start[aria-expanded="true"] { background: var(--line); }
 @keyframes inkFade { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
 .wall::after { animation: inkBlot 1.4s steps(7) both, inkFade 2.6s linear both; }
+/* 흰 바탕 (2026-12-13): 크림, 모래색 면을 흰색과 옅은 회색으로 */
+:root { --paper: #fff; --sketch: #fff; }
+.wall { background-image:
+  linear-gradient(rgba(11,11,10,.07) 2px, transparent 2px), linear-gradient(90deg, rgba(11,11,10,.07) 2px, transparent 2px); background-size: 48px 48px, 48px 48px; }
+.wnd .st, .doc .vis .im.light, .doc .shelf, .gallery .th, .viewer { background: #f4f4f2; }
